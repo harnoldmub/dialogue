@@ -1,12 +1,18 @@
-/* CONGO DIALOGUE — système institutionnel : jetons, grille, composants. */
+/* DIALOGUE NATIONAL — système institutionnel : jetons, grille, composants.
+   Charte reprise de presidence.mubuanga.com (charte graphique de la Présidence, 2023) :
+   Bebas Neue pour les grands titres, Barlow pour le texte, bleu nuit et bleu action,
+   rouge, jaune et bleu ciel du drapeau réservés à la bande tricolore. */
 
 /* — Jetons — */
 :root{
-  --blue:#06265c;--blue-mid:#0b3f96;--link:#0a53c4;--gold:#f7d23e;--red:#cd1126;
-  --ink:#0e1b30;--muted:#55637a;--line:#d8dee7;--line-soft:#e9edf3;
-  --paper:#fff;--pale:#f4f6f9;--pale-2:#eaeff5;
+  --blue:#003960;--blue-mid:#0a4a78;--link:#0039a5;--link-dark:#002a7c;--sky:#007fff;--gold:#f7d617;--red:#cf0f21;
+  --ink:#17202b;--muted:#4a5563;--line:#d9dee5;--line-soft:#e9edf3;--line-strong:#b8c1cc;
+  --paper:#fff;--pale:#f4f7fb;--pale-2:#eef3ff;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --radius:2px;--tricolore:linear-gradient(90deg,var(--sky) 0 33.333%,var(--gold) 33.333% 66.666%,var(--red) 66.666% 100%);
   --wrap:1180px;--gutter:clamp(20px,5vw,64px);--ease:cubic-bezier(.32,.72,0,1);
-  font-family:"Public Sans",Arial,sans-serif;font-size:16px;color:var(--ink);background:var(--paper);
+  font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--paper);
   -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%
 }
 *{box-sizing:border-box}
@@ -15,8 +21,10 @@ body{min-height:100%;max-width:100%;margin:0;line-height:1.5;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input,textarea,select{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
-h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.015em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:1px}
+h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.005em;line-height:1.2;text-wrap:balance}
+/* Titres de la charte : Bebas Neue, capitales étroites */
+h1,h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:.98}
 p{margin:0;text-wrap:pretty}
 ul,ol{margin:0;padding:0;list-style:none}
 [hidden]{display:none!important}
@@ -29,26 +37,30 @@ ul,ol{margin:0;padding:0;list-style:none}
 .section.navy{background:var(--blue);color:#fff;border-top:0}
 .skip{position:fixed;z-index:60;top:-64px;left:16px;background:#fff;border:1px solid var(--blue);padding:12px 16px;font-size:14px;font-weight:600;transition:top .2s var(--ease)}
 .skip:focus{top:16px}
-.eyebrow{display:flex;align-items:center;gap:8px;font:500 12px/1.4 "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+.eyebrow{display:flex;align-items:center;gap:8px;font:500 12px/1.4 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
 .eyebrow b{color:var(--blue-mid);font-weight:500}
 .eyebrow.on-navy{color:#a9bedd}.eyebrow.on-navy b{color:var(--gold)}
 .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:680px}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px 64px;align-items:end;margin-bottom:48px}
-.section-head h2{font-size:36px;line-height:1.15;max-width:680px}
+.section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:52px;line-height:.98;max-width:720px}
+.section-head h2::before,.faq h2::before,.closing h2::before,.presentation h2::before,.form-intro h1::before{content:"";display:block;width:72px;height:6px;margin-bottom:16px;background:var(--tricolore)}
 .section-head p{color:var(--muted);font-size:16px}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
 /* — Actions (compactes, jamais pleine largeur) — */
-.btn{display:inline-flex;max-width:100%;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;border:1px solid transparent;font-size:14px;font-weight:600;line-height:20px;white-space:nowrap;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),transform .2s var(--ease)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;max-width:100%;min-height:48px;align-items:center;justify-content:center;gap:8px;padding:12px 24px;border-radius:999px;border:1.5px solid transparent;font-size:16px;font-weight:600;line-height:20px;white-space:nowrap;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),transform .2s var(--ease)}
 .btn .arw{transition:transform .25s var(--ease)}
 .btn:hover .arw{transform:translateX(3px)}
-.btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(6,38,92,.2)}
-.btn-primary:hover{background:var(--blue-mid);box-shadow:0 6px 16px rgba(6,38,92,.22);transform:translateY(-1px)}
-.btn-outline{border-color:var(--line);background:#fff;color:var(--ink)}
-.btn-outline:hover{border-color:var(--blue);background:var(--pale);transform:translateY(-1px)}
-.btn-ghost-light{border-color:rgba(255,255,255,.45);color:#fff}
-.btn-ghost-light:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-1px)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:translateY(0)}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--link);border-color:var(--link);color:#fff}
+.btn-primary:hover{border-color:var(--blue);color:#fff}
+.btn-outline{border-color:var(--blue);background:transparent;color:var(--blue)}
+.btn-outline:hover{color:#fff}
+.btn-ghost-light{border-color:rgba(255,255,255,.8);color:#fff}
+.btn-ghost-light::before{background:#fff}
+.btn-ghost-light:hover{color:var(--blue);border-color:#fff}
 .btn-close{display:inline-grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
 .btn-close:hover{background:var(--pale);border-color:var(--blue-mid);color:var(--ink)}
 .link{display:inline-flex;align-items:center;gap:8px;padding:0 0 2px;border:0;border-bottom:1px solid currentColor;border-radius:0;background:none;font-family:inherit;font-size:14px;font-weight:600;line-height:20px;color:var(--link);cursor:pointer;transition:opacity .25s var(--ease)}
@@ -61,8 +73,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .brand{display:flex;align-items:center;gap:12px;padding:8px 0}
 .brand-logo{display:block;width:auto;height:42px;max-width:min(190px,46vw);object-fit:contain}
 .brand-arms{width:32px;height:32px;flex:none}
-.brand-text{display:block;font:500 11px/1.3 "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.brand-text strong{display:block;font:700 16px/1.2 "Public Sans",Arial,sans-serif;letter-spacing:-.015em;color:var(--blue);text-transform:none}
+.brand-text{display:block;font:500 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.brand-text strong{display:block;font:700 16px/1.2 var(--sans);letter-spacing:-.015em;color:var(--blue);text-transform:none}
 .main-nav{display:flex;align-items:center;gap:24px;margin-left:auto;font-size:14px}
 .main-nav a{padding:20px 0;border-bottom:2px solid transparent;color:var(--ink);transition:color .25s var(--ease),border-color .25s var(--ease)}
 .main-nav a:hover{color:var(--link)}
@@ -70,7 +82,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .header-action{margin-left:8px}
 .participation-action{margin-top:28px;text-align:center}
 .faq-action{margin-top:28px}
-.menu-toggle{display:none;margin-left:auto;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;font-size:14px;font-weight:600}
+.menu-toggle{display:none;margin-left:auto;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:14px;font-weight:600}
 .menu-toggle i{display:block;width:16px;height:10px;position:relative}
 .menu-toggle i::before,.menu-toggle i::after{content:"";position:absolute;left:0;right:0;height:1.5px;background:var(--ink);transition:transform .35s var(--ease),top .35s var(--ease)}
 .menu-toggle i::before{top:0}.menu-toggle i::after{top:8px}
@@ -80,65 +92,64 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* — Accroche plein écran — */
 .hero{position:relative;isolation:isolate;min-height:calc(100svh - 104px);display:flex;align-items:flex-end;padding:96px 0 48px;color:#fff;background:var(--blue)}
 .hero>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.hero-scrim{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(4,18,44,.62),rgba(4,18,44,.18) 40%,rgba(4,18,44,.88))}
+.hero-scrim{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,37,63,.62),rgba(0,37,63,.18) 40%,rgba(0,37,63,.88))}
 .hero-inner{display:grid;gap:32px;justify-items:start}
-.hero h1{font-size:96px;line-height:1;text-wrap:nowrap;letter-spacing:-.035em;font-weight:600}
-.hero-cue{display:inline-flex;align-items:center;gap:12px;font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:8px}
+.hero h1{font-size:128px;line-height:.92;text-wrap:nowrap;letter-spacing:.005em}
+.hero-cue{display:inline-flex;align-items:center;gap:12px;font:500 12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:8px}
 .hero-cue:hover{border-color:#fff}
 .hero-credit{position:absolute;right:var(--gutter);bottom:16px;font-size:12px;color:rgba(255,255,255,.7)}
 
 /* — Présentation — */
 .presentation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:32px 64px;align-items:start}
-.presentation h2{font-size:48px;line-height:1.1;max-width:680px}
 .presentation-body{display:grid;gap:24px;justify-items:start;padding-top:8px}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
 .hero-note{padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);max-width:520px}
 .hero-note b{color:var(--ink);font-weight:600}
 
 /* — Repères chiffrés — */
-.figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .figures li{padding:24px;border-right:1px solid var(--line);background:#fff}
 .figures li:last-child{border-right:0}
-.figures strong{display:block;font-size:36px;line-height:1.1;font-weight:600;letter-spacing:-.02em;color:var(--blue)}
-.process-markers strong{font-size:23px;line-height:1.15;letter-spacing:-.025em}
+.figures strong{display:block;font-family:var(--display);font-size:48px;line-height:1;font-weight:400;letter-spacing:.01em;color:var(--blue)}
+.process-markers strong{font-size:32px;line-height:1}
 .figures span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
 /* — Texte éditorial — */
 .editorial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:48px 64px;align-items:start}
 .editorial-body{display:grid;gap:24px;max-width:680px;font-size:18px;line-height:1.65}
 .editorial-body p{color:#243352}
-.aside-note{border:1px solid var(--line);border-radius:8px;background:var(--pale);padding:24px}
+.aside-note{border:1px solid var(--line);border-radius:var(--radius);background:var(--pale);padding:24px}
 .aside-note{border-color:var(--blue);background:var(--blue);color:#fff}.aside-note h3{font-size:16px;margin-bottom:12px;color:#fff}
 .aside-note p{font-size:14px;color:#d6e3f7;line-height:1.6}
 .aside-note dl{margin:16px 0 0;display:grid;gap:12px;font-size:14px}
-.aside-note dt{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9fc2ed}
+.aside-note dt{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#9fc2ed}
 .aside-note dd{margin:2px 0 0;color:#fff}
 
 /* — Déclaration (révélation mot à mot) — */
 .statement{padding:96px 0;background:var(--gold)}
-.statement p{font-size:36px;line-height:1.25;font-weight:500;letter-spacing:-.02em;max-width:680px;color:var(--blue)}
-.js .statement .w{color:rgba(6,38,92,.32);transition:color .7s var(--ease)}
+.statement p{font-family:var(--display);font-size:52px;line-height:1;font-weight:400;letter-spacing:.01em;max-width:680px;color:var(--blue)}
+.js .statement .w{color:rgba(0,57,96,.3);transition:color .7s var(--ease)}
 .js .statement .w.on{color:var(--blue)}
 
 /* — Thématiques — */
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .themes li{background:#fff}.themes details{height:100%}.themes summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:24px;list-style:none;cursor:pointer}.themes summary::-webkit-details-marker{display:none}.themes summary::after{content:"+";color:var(--blue-mid);font-size:22px;font-weight:400;line-height:1;transition:transform .2s var(--ease)}.themes details[open] summary::after{transform:rotate(45deg)}
-.themes b{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;color:var(--blue-mid)}
+.themes b{font:500 12px var(--sans);letter-spacing:.08em;color:var(--blue-mid)}
 .themes h3{font-size:16px}.themes p{margin:0;padding:0 24px 24px;font-size:14px;color:var(--muted);line-height:1.55}
 .themes-foot{margin-top:24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;font-size:14px;color:var(--muted)}
 
 /* — Étapes — */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;counter-reset:step}
 .steps li{padding-top:16px;border-top:2px solid var(--blue)}
-.steps span{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;color:var(--blue-mid)}
+.steps span{font:500 12px var(--sans);letter-spacing:.08em;color:var(--blue-mid)}
 .steps h3{font-size:16px;margin:8px 0}
 .steps p{font-size:14px;color:var(--muted);line-height:1.55}
 
 /* — Parcours — */
-.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .journey li{background:#fff;padding:24px;display:grid;gap:8px;align-content:start}
 .journey li:last-child{background:var(--pale)}
-.journey b{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;color:var(--muted)}
+.journey b{font:500 12px var(--sans);letter-spacing:.08em;color:var(--muted)}
 .journey h3{font-size:16px}
 .journey p{font-size:14px;color:var(--muted);line-height:1.55}
 
@@ -146,33 +157,32 @@ ul,ol{margin:0;padding:0;list-style:none}
 .docs{border-top:1px solid var(--line)}
 .docs li a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);transition:background .25s var(--ease)}
 .docs li a:hover{background:var(--pale)}
-.docs .meta{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.docs .meta{font:500 12px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .docs h3{font-size:18px;font-weight:500}
 .docs .kind{font-size:14px;color:var(--muted);white-space:nowrap}
 
 /* — Questions fréquentes — */
 .faq{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:32px 64px;align-items:start}
-.faq h2{font-size:36px;line-height:1.15}
 .faq-note{margin-top:16px;font-size:16px;color:var(--muted);max-width:340px}
 .faq-list{border-top:1px solid var(--line)}
 .faq-list details{border-bottom:1px solid var(--line)}
 .faq-list summary{display:flex;gap:24px;justify-content:space-between;align-items:baseline;padding:20px 0;font-size:16px;font-weight:500;cursor:pointer;list-style:none}
 .faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"+";font:400 20px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;color:var(--blue-mid);line-height:1}
+.faq-list summary::after{content:"+";font:400 20px var(--sans);color:var(--blue-mid);line-height:1}
 .faq-list details[open] summary::after{content:"–"}
 .faq-list summary:hover{color:var(--link)}
 .faq-list p{padding:0 40px 20px 0;font-size:15px;line-height:1.65;color:var(--muted);max-width:680px}
 
 /* — Appel final — */
 .closing{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
-.closing h2{font-size:36px;line-height:1.15;color:#fff;max-width:680px}
+.closing h2{color:#fff}
 .closing p{margin-top:16px;color:#c3d2e8;font-size:16px;max-width:520px}
 .closing-actions{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
 
 /* — Pied de page — */
 .site-footer{background:var(--pale);border-top:1px solid var(--line)}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,180px));gap:32px 64px;padding-block:56px}
-.footer-grid h3{font-size:12px;font-family:"Geist Mono","Geist Mono Fallback",ui-monospace,monospace;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.footer-grid h3{font-size:12px;font-family:var(--sans);font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
 .footer-grid ul{display:grid;gap:8px;font-size:14px}
 .footer-grid a:hover{color:var(--link)}
 .footer-grid .brand{margin-bottom:16px}
@@ -181,18 +191,18 @@ ul,ol{margin:0;padding:0;list-style:none}
 .footer-bottom{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 
 /* — Modales (notice de traitement, aperçu du parcours) — */
-.notice-modal{width:min(680px,calc(100vw - 32px));max-height:min(80vh,720px);padding:0;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);overflow:auto}
-.notice-modal::backdrop{background:rgba(6,38,92,.55)}
+.notice-modal{width:min(680px,calc(100vw - 32px));max-height:min(80vh,720px);padding:0;border:1px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--ink);overflow:auto}
+.notice-modal::backdrop{background:rgba(0,57,96,.55)}
 .notice-head{position:sticky;top:0;display:flex;gap:24px;align-items:baseline;justify-content:space-between;padding:24px;border-bottom:1px solid var(--line);background:#fff}
 .notice-head h2{font-size:18px}
 .notice-body{padding:24px;display:grid;gap:16px}
 .notice-body p{font-size:14px;line-height:1.65;color:var(--muted)}
 .notice-body dl{display:grid;gap:12px}
-.notice-body dt{font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-mid)}
+.notice-body dt{font:500 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--blue-mid)}
 .notice-body dd{margin:4px 0 0;font-size:14px;line-height:1.6}
 .modal-steps{display:grid;gap:16px;counter-reset:none}
 .modal-steps li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:16px;align-items:baseline}
-.modal-steps b{white-space:nowrap;font:500 12px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.08em;color:var(--blue-mid)}
+.modal-steps b{white-space:nowrap;font:500 12px var(--sans);letter-spacing:.08em;color:var(--blue-mid)}
 .modal-steps h3{font-size:15px}
 .modal-steps p{margin-top:4px;font-size:14px;line-height:1.6;color:var(--muted)}
 .modal-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px;padding-top:24px;border-top:1px solid var(--line-soft)}
@@ -201,17 +211,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* — Assistant conversationnel — */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.chatbot{position:fixed;z-index:55;right:24px;bottom:76px;width:min(312px,calc(100vw - 32px));overflow:hidden;border:1px solid #b8c9e0;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(6,38,92,.2)}
+.chatbot{position:fixed;z-index:55;right:24px;bottom:76px;width:min(312px,calc(100vw - 32px));overflow:hidden;border:1px solid #b8c9e0;border-radius:12px;background:#fff;box-shadow:0 14px 34px rgba(0,57,96,.2)}
 .chatbot-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--blue);color:#fff}.chatbot-head b,.chatbot-head span{display:block}.chatbot-head b{font-size:13px}.chatbot-head span{margin-top:1px;color:#b9d6ef;font-size:11px}.chatbot-close{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:21px;line-height:1}.chatbot-close:hover{background:rgba(255,255,255,.22)}
-.chatbot-messages{padding:14px;background:#f8fafc}.chatbot-step{margin:0 0 6px;color:#0b4ca6;font:500 10px "Geist Mono","Geist Mono Fallback",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}.chatbot-messages h2{font-size:16px;line-height:1.25}.chatbot-subquestion{margin-top:7px;color:#55637a;font-size:12px;line-height:1.45}.chatbot-options{display:grid;gap:6px;margin-top:12px}.chatbot-options button{width:100%;border:1px solid #c8d5e6;border-radius:7px;background:#fff;padding:10px;color:#10213e;text-align:left;font-size:12px;font-weight:600;line-height:1.3}.chatbot-options button:hover,.chatbot-options button:focus-visible{border-color:#0b4ca6;background:#eef4fd;color:#06265c}.chatbot-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid var(--line-soft);background:#fff}.chatbot-back{border:0;background:transparent;padding:8px 0;color:#55637a;font-size:12px;font-weight:600}.chatbot-deposit{display:inline-flex;align-items:center;gap:6px;border-radius:7px;background:var(--blue);padding:9px 10px;color:#fff;font-size:12px;font-weight:600}.chatbot-launch{position:fixed;z-index:54;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--blue);box-shadow:0 8px 22px rgba(6,38,92,.25);padding:10px 14px;color:#fff;font-size:13px;font-weight:600}.chatbot-launch:hover{background:var(--blue-mid);transform:translateY(-1px)}.chatbot-launch span{font-size:18px;line-height:12px;color:var(--gold)}
+.chatbot-messages{padding:14px;background:#f8fafc}.chatbot-step{margin:0 0 6px;color:var(--link);font:500 10px var(--sans);letter-spacing:.1em;text-transform:uppercase}.chatbot-messages h2{font-size:16px;line-height:1.25}.chatbot-subquestion{margin-top:7px;color:#55637a;font-size:12px;line-height:1.45}.chatbot-options{display:grid;gap:6px;margin-top:12px}.chatbot-options button{width:100%;border:1px solid #c8d5e6;border-radius:var(--radius);background:#fff;padding:10px;color:#10213e;text-align:left;font-size:12px;font-weight:600;line-height:1.3}.chatbot-options button:hover,.chatbot-options button:focus-visible{border-color:var(--link);background:var(--pale-2);color:var(--blue)}.chatbot-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-top:1px solid var(--line-soft);background:#fff}.chatbot-back{border:0;background:transparent;padding:8px 0;color:#55637a;font-size:12px;font-weight:600}.chatbot-deposit{display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius);background:var(--blue);padding:9px 10px;color:#fff;font-size:12px;font-weight:600}.chatbot-launch{position:fixed;z-index:54;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;background:var(--blue);box-shadow:0 8px 22px rgba(0,57,96,.25);padding:10px 14px;color:#fff;font-size:13px;font-weight:600}.chatbot-launch:hover{background:var(--blue-mid);transform:translateY(-1px)}.chatbot-launch span{font-size:18px;line-height:12px;color:var(--gold)}
 
 /* — Révélations — */
 .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js .reveal.shown{opacity:1;transform:none}
 
 @media(max-width:1200px){
-  .hero h1{font-size:72px}
-  .presentation h2{font-size:36px}
+  .hero h1{font-size:96px}
+  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:44px}
 }
 @media(max-width:1000px){
   .header-inner{gap:16px}
@@ -232,10 +242,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .section{padding:48px 0}
   .statement{padding:64px 0}
   .hero{min-height:calc(100svh - 108px);padding:64px 0 64px}
-  .hero h1{font-size:48px;white-space:normal;overflow-wrap:anywhere}
-  .presentation h2{font-size:30px}
+  .hero h1{font-size:64px;white-space:normal;overflow-wrap:anywhere}
   .hero-credit{left:var(--gutter);right:auto;bottom:16px;font-size:11px}
-  .section-head h2,.closing h2,.statement p{font-size:30px}
+  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1,.statement p{font-size:40px}
   .lead,.editorial-body{font-size:16px}
   .menu-toggle{display:inline-flex}
   .header-action{display:none}
@@ -243,7 +252,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .main-nav.open{display:flex}
   .main-nav a{padding:12px 0;border-bottom:1px solid var(--line-soft)}
   .main-nav a[aria-current="true"]{border-color:var(--line-soft)}
-  .main-nav a[href="/participer"]{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:12px 0;padding:12px 16px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(6,38,92,.18)}
+  .main-nav a[href="/participer"]{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin:12px 0;padding:12px 16px;border:0;border-radius:var(--radius);background:var(--blue);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,57,96,.18)}
   .main-nav a[href="/participer"]::after{content:"→";font-size:20px;line-height:1}
   .main-nav a[href="/participer"]:hover{background:var(--blue-mid);color:#fff}
   .figures,.themes,.journey,.steps{grid-template-columns:1fr}
@@ -267,3 +276,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .js .reveal{opacity:1;transform:none}
   .js .statement .w{color:var(--ink)}
 }
+
+/* Charte : les petits titres de panneaux restent en Barlow ; Bebas Neue réservée aux grands titres. */
+.aside-card h2,.notice-head h2,.chatbot-messages h2,.static-page h2{font-family:var(--sans);font-weight:700;letter-spacing:-.005em;line-height:1.25}
+.static-page h1::before,.confirmation h1::before{content:"";display:block;width:72px;height:6px;margin-bottom:16px;background:var(--tricolore)}
