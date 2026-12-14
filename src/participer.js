@@ -72,7 +72,7 @@ function validate(){
 
 /* — Format A : texte — */
 text.addEventListener('input', () => {
-  count.textContent = `${text.value.length.toLocaleString('fr-FR')} / 20 000 caractères`;
+  count.textContent = `${text.value.length.toLocaleString('fr-FR')} / 20 000`;
 });
 
 /* — Format B : note vocale — */
@@ -94,6 +94,28 @@ const retryMicrophone = document.querySelector('#retry-microphone');
 const microphoneHelp = document.querySelector('#microphone-help');
 const microphoneInstructions = document.querySelector('#microphone-instructions');
 const bars = [...level.querySelectorAll('b i')];
+const voiceNote = document.querySelector('#voice-note');
+const voicePlay = document.querySelector('#voice-play');
+const voiceWave = document.querySelector('#voice-wave');
+const voiceDuration = document.querySelector('#voice-duration');
+const composer = document.querySelector('.composer');
+/* Boutons-icônes façon messagerie : le libellé passe par aria-label, jamais par le texte. */
+function setLabel(button, label){ button.setAttribute('aria-label', label); button.title = label; }
+const clock = seconds => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+let liveLevels = [], noteLevels = [], lastSampleAt = 0;
+const WAVE_BARS = 36;
+function drawNoteWave(levels){
+  voiceWave.innerHTML = '';
+  const source = levels.length ? levels : [0.2];
+  const max = Math.max(...source, 0.02);
+  for (let i = 0; i < WAVE_BARS; i++) {
+    const value = source[Math.floor(i * source.length / WAVE_BARS)] || 0;
+    const bar = document.createElement('i');
+    bar.style.height = `${Math.max(3, Math.round(Math.sqrt(value / max) * 26))}px`;
+    voiceWave.append(bar);
+  }
+}
+function setRecordingState(state){ composer.dataset.voice = state; }
 let recorder = null, elapsed = 0, ticker = null, previewUrl = null, isFinalizing = false;
 let requestingMicrophone = false, importingAudio = false;
 let capturedMs = 0, segmentStartedAt = 0;
@@ -169,7 +191,7 @@ async function startMeter(stream){
   analyser.fftSize = 1024;
   audioContext.createMediaStreamSource(stream).connect(analyser);
   const samples = new Float32Array(analyser.fftSize);
-  peak = 0; startedAt = Date.now(); silentWarned = false;
+  peak = 0; startedAt = Date.now(); silentWarned = false; liveLevels = []; noteLevels = [];
   level.hidden = false;
   const draw = () => {
     if (!audioContext) return;
@@ -178,12 +200,17 @@ async function startMeter(stream){
     for (const sample of samples) sum += sample * sample;
     const rms = Math.sqrt(sum / samples.length);
     if (recorder?.state === 'recording') peak = Math.max(peak, rms);
-    const active = Math.min(bars.length, Math.round(Math.sqrt(rms) * 2.4 * bars.length));
-    bars.forEach((bar, index) => {
-      const on = index < active;
-      bar.classList.toggle('on', on);
-      bar.style.height = `${4 + (on ? index + 1 : 0) * 1.5}px`;
-    });
+    const now = performance.now();
+    if (recorder?.state === 'recording' && now - lastSampleAt > 90) {
+      lastSampleAt = now;
+      liveLevels.push(rms); if (liveLevels.length > bars.length) liveLevels.shift();
+      noteLevels.push(rms);
+      bars.forEach((bar, index) => {
+        const value = liveLevels[liveLevels.length - bars.length + index] || 0;
+        bar.style.height = `${Math.max(3, Math.min(24, Math.round(Math.sqrt(value) * 60)))}px`;
+        bar.classList.toggle('on', value > 0.004);
+      });
+    }
     // Prévenir pendant l'enregistrement plutôt qu'après six minutes perdues.
     if (recorder?.state === 'recording' && Date.now() - startedAt > 2500) {
       const muet = peak < 0.008;
@@ -237,6 +264,8 @@ function clearPreview(){
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   preview.hidden = true;
+  voiceNote.hidden = true;
+  voicePlay.classList.remove('playing');
 }
 function showRecording(blob){
   clearPreview();
@@ -245,6 +274,7 @@ function showRecording(blob){
   // peut dépasser 240 s alors que la capture a bien été arrêtée à la limite.
   preview.onerror = () => {
     preview.hidden = true;
+    voiceNote.hidden = true;
     showMicrophoneGuidance({
       title: 'Lecture audio indisponible',
       message: "Cette note ne peut pas être lue sur cet appareil. Vous pouvez l'enregistrer autrement puis importer le fichier audio.",
@@ -254,7 +284,9 @@ function showRecording(blob){
     audioStatus.textContent = 'La note enregistrée ne peut pas être lue sur cet appareil.';
   };
   preview.src = previewUrl;
-  preview.hidden = false;
+  voiceNote.hidden = false;
+  drawNoteWave(noteLevels);
+  voiceDuration.textContent = clock(audio.duration || elapsed);
   // Charge explicitement les métadonnées : indispensable sur Safari après un Blob récent.
   preview.load();
 }
@@ -277,7 +309,8 @@ function finishRecording(){
   }
   record.hidden = true;
   pause.hidden = true; stop.hidden = true; dot.hidden = true;
-  pause.textContent = 'Mettre en pause';
+  setRecordingState('finalizing');
+  setLabel(pause, 'Mettre en pause'); pause.classList.remove('paused');
   audioStatus.classList.remove('warn');
   audioStatus.textContent = 'Finalisation de votre note vocale…';
 }
@@ -343,7 +376,8 @@ async function startRecording(){
       syncAudioControls();
       pause.hidden = true; stop.hidden = true; dot.hidden = true;
       record.hidden = false;
-      record.textContent = 'Enregistrer une nouvelle version';
+      setLabel(record, 'Enregistrer une nouvelle note vocale');
+      setRecordingState('idle');
       if (!blob.size) {
         audioStatus.classList.add('warn');
         audioStatus.textContent = "Le navigateur n'a pas finalisé le fichier audio. Le microphone a bien été détecté ; recommencez l'enregistrement.";
@@ -366,11 +400,10 @@ async function startRecording(){
     activeRecorder.start();
     startTicker();
     record.hidden = true; pause.hidden = false; stop.hidden = false; dot.hidden = false;
+    setRecordingState('recording');
     const track = stream.getAudioTracks()[0];
     micLabel = track?.label || '';
-    audioStatus.textContent = micLabel
-      ? `Enregistrement en cours sur « ${micLabel} ». Parlez normalement, à environ vingt centimètres du micro.`
-      : 'Enregistrement en cours. Parlez normalement, à environ vingt centimètres du micro.';
+    audioStatus.textContent = 'Enregistrement en cours. Parlez normalement, puis appuyez sur la coche verte.';
     // La jauge est facultative : son indisponibilité ne doit jamais interrompre l'enregistrement.
     startMeter(stream).catch(error => logMicrophoneError('audio-meter', error));
   } catch (error) {
@@ -403,6 +436,20 @@ if (!getUserMediaAvailable || !mediaRecorderAvailable) {
   });
 }
 record?.addEventListener('click', startRecording);
+setRecordingState('idle');
+/* Bulle de note vocale : lecture, progression sur l'onde, durée restante. */
+voicePlay?.addEventListener('click', () => {
+  if (preview.paused) preview.play().catch(() => {}); else preview.pause();
+});
+preview.addEventListener('play', () => { voicePlay.classList.add('playing'); setLabel(voicePlay, 'Mettre la lecture en pause'); });
+preview.addEventListener('pause', () => { voicePlay.classList.remove('playing'); setLabel(voicePlay, 'Écouter la note vocale'); });
+preview.addEventListener('timeupdate', () => {
+  const total = audio.duration || preview.duration || 1;
+  const played = Math.min(1, preview.currentTime / total);
+  [...voiceWave.children].forEach((bar, index) => bar.classList.toggle('played', index < played * WAVE_BARS));
+  voiceDuration.textContent = clock(preview.currentTime > 0 && !preview.ended ? preview.currentTime : total);
+});
+preview.addEventListener('ended', () => { [...voiceWave.children].forEach(bar => bar.classList.remove('played')); voiceDuration.textContent = clock(audio.duration || 0); });
 retryMicrophone?.addEventListener('click', startRecording);
 microphoneHelp?.addEventListener('click', () => {
   const expanded = microphoneHelp.getAttribute('aria-expanded') === 'true';
@@ -412,8 +459,8 @@ microphoneHelp?.addEventListener('click', () => {
 pause?.addEventListener('click', () => {
   if (!recorder) return;
   try {
-    if (recorder.state === 'recording') { const segmentMs = performance.now() - segmentStartedAt; recorder.pause(); capturedMs += segmentMs; updateElapsed(); clearInterval(ticker); pause.textContent = 'Reprendre'; dot.hidden = true; level.hidden = true; audioStatus.textContent = 'Enregistrement en pause.'; }
-    else if (recorder.state === 'paused') { recorder.resume(); startTicker(); pause.textContent = 'Mettre en pause'; dot.hidden = false; level.hidden = false; audioStatus.textContent = 'Enregistrement en cours.'; }
+    if (recorder.state === 'recording') { const segmentMs = performance.now() - segmentStartedAt; recorder.pause(); capturedMs += segmentMs; updateElapsed(); clearInterval(ticker); setLabel(pause, 'Reprendre l’enregistrement'); pause.classList.add('paused'); setRecordingState('paused'); dot.hidden = true; level.hidden = true; audioStatus.textContent = 'Enregistrement en pause.'; }
+    else if (recorder.state === 'paused') { recorder.resume(); startTicker(); setLabel(pause, 'Mettre en pause'); pause.classList.remove('paused'); setRecordingState('recording'); dot.hidden = false; level.hidden = false; audioStatus.textContent = 'Enregistrement en cours.'; }
   } catch (error) {
     logMicrophoneError('pause-resume', error);
     audioStatus.classList.add('warn');
@@ -439,7 +486,8 @@ removeAudio?.addEventListener('click', () => {
   audioFile.value = ''; audioFileName.textContent = '';
   clearPreview(); removeAudio.hidden = true;
   elapsed = 0; renderTime();
-  record.textContent = "Démarrer l'enregistrement";
+  setLabel(record, 'Enregistrer une note vocale');
+  noteLevels = [];
   hideMicrophoneGuidance();
   audioStatus.classList.remove('warn');
   audioStatus.textContent = 'Enregistrement supprimé.';
@@ -459,6 +507,12 @@ audioFile?.addEventListener('change', async () => {
     if (!Number.isFinite(buffer.duration) || buffer.duration <= 0) throw new Error('Ce fichier audio est vide ou illisible.');
     if (buffer.duration > MAX_SECONDS) throw new Error('La note vocale doit durer 4 minutes au maximum. Raccourcissez le fichier puis réessayez.');
     audio = { blob: file, duration: Math.ceil(buffer.duration) };
+    const channel = buffer.getChannelData(0), step = Math.max(1, Math.floor(channel.length / WAVE_BARS));
+    noteLevels = Array.from({ length: WAVE_BARS }, (_, i) => {
+      let sum = 0, n = 0;
+      for (let j = i * step; j < Math.min(channel.length, (i + 1) * step); j += 32) { sum += channel[j] * channel[j]; n++; }
+      return n ? Math.sqrt(sum / n) : 0;
+    });
     elapsed = audio.duration; renderTime();
     hideMicrophoneGuidance();
     showRecording(file);

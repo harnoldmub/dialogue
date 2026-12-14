@@ -43,7 +43,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:680px}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px 64px;align-items:end;margin-bottom:48px}
 .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:52px;line-height:.98;max-width:720px}
-.section-head h2::before,.faq h2::before,.closing h2::before,.presentation h2::before,.form-intro h1::before{content:"";display:block;width:72px;height:6px;margin-bottom:16px;background:var(--tricolore)}
 .section-head p{color:var(--muted);font-size:16px}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
@@ -279,4 +278,3 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* Charte : les petits titres de panneaux restent en Barlow ; Bebas Neue réservée aux grands titres. */
 .aside-card h2,.notice-head h2,.chatbot-messages h2,.static-page h2{font-family:var(--sans);font-weight:700;letter-spacing:-.005em;line-height:1.25}
-.static-page h1::before,.confirmation h1::before{content:"";display:block;width:72px;height:6px;margin-bottom:16px;background:var(--tricolore)}

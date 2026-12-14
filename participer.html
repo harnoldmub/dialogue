@@ -26,7 +26,6 @@
   <body>
     <a class="skip" href="#formulaire">Aller au formulaire</a>
 
-    <div class="flag-stripe" aria-hidden="true"><i></i><b></b><em></em></div>
     <div class="state-band">
       <div class="wrap">
         <p>République démocratique du Congo</p>
@@ -56,42 +55,76 @@
       <div class="wrap form-layout">
         <form id="formulaire" novalidate>
           <fieldset class="form-step">
-            <legend><b>01</b> <span>Vos informations</span></legend>
-            <p class="step-hint">Ces informations servent uniquement au traitement de votre contribution. Elles ne sont pas publiées.</p>
-            <div class="fields">
-              <label class="field">Prénom<input name="firstName" type="text" autocomplete="given-name" required maxlength="80" /></label>
-              <label class="field">Nom<input name="lastName" type="text" autocomplete="family-name" required maxlength="80" /></label>
-              <label class="field">Adresse électronique<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
-              <label class="field">Téléphone ou WhatsApp <span class="hint">facultatif</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
-              <label class="field">Pays de résidence<input name="country" type="text" autocomplete="country-name" required maxlength="100" value="République démocratique du Congo" /></label>
-              <label class="field">Ville ou territoire<input name="city" type="text" autocomplete="address-level2" required maxlength="100" /></label>
-              <label class="field" id="province-field">Province concernée <span class="hint">facultatif</span>
-                <select name="province">
-                  <option value="">Sélectionner une province</option>
-                  <option>Bas-Uele</option><option>Équateur</option><option>Haut-Katanga</option><option>Haut-Lomami</option>
-                  <option>Haut-Uele</option><option>Ituri</option><option>Kasaï</option><option>Kasaï-Central</option>
-                  <option>Kasaï-Oriental</option><option>Kinshasa</option><option>Kongo-Central</option><option>Kwango</option>
-                  <option>Kwilu</option><option>Lomami</option><option>Lualaba</option><option>Mai-Ndombe</option>
-                  <option>Maniema</option><option>Mongala</option><option>Nord-Kivu</option><option>Nord-Ubangi</option>
-                  <option>Sankuru</option><option>Sud-Kivu</option><option>Sud-Ubangi</option><option>Tanganyika</option>
-                  <option>Tshopo</option><option>Tshuapa</option><option>Hors du territoire national</option>
-                </select>
-              </label>
-              <label class="field">Vous contribuez en tant que <span class="hint">facultatif</span>
-                <select name="profile">
-                  <option value="">Sélectionner</option>
-                  <option>Citoyen</option><option>Diaspora</option><option>Société civile</option><option>Association</option>
-                  <option>Jeunesse</option><option>Organisation de femmes</option><option>Expert</option><option>Entrepreneur</option>
-                  <option>Autorité coutumière</option><option>Confession religieuse</option><option>Autre</option>
-                </select>
-              </label>
+            <legend><span>Votre proposition</span></legend>
+            <p class="step-hint">Écrivez, envoyez une note vocale ou joignez un document. Un seul suffit, dans la langue de votre choix.</p>
+
+            <div class="composer dropzone">
+              <label class="sr-only" for="text-content">Texte de la contribution</label>
+              <textarea id="text-content" name="textContent" maxlength="20000" rows="5" aria-describedby="text-count" placeholder="Ce que vous constatez, ce que vous proposez, ce que cela changerait…"></textarea>
+
+              <div class="voice-note" id="voice-note" hidden>
+                <button type="button" class="vn-play" id="voice-play" aria-label="Écouter la note vocale">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                </button>
+                <span class="vn-wave" id="voice-wave" aria-hidden="true"></span>
+                <span class="vn-time" id="voice-duration">0:00</span>
+                <button type="button" id="remove-audio" class="vn-delete" aria-label="Supprimer la note vocale" hidden>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4zM6 9h12l-1 12H7z"/></svg>
+                </button>
+                <audio id="audio-preview" preload="metadata" hidden></audio>
+              </div>
+
+              <div class="composer-bar">
+                <label class="icon-btn attach" for="files" title="Joindre un document">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6.5 8.6 14.4a1.8 1.8 0 0 0 2.5 2.5l8-8a3.6 3.6 0 0 0-5.1-5.1l-8.2 8.2a5.4 5.4 0 0 0 7.6 7.6l7.1-7.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                  <span class="attach-label">Joindre un document</span>
+                  <input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png" />
+                </label>
+                <div class="voice-live" aria-hidden="true">
+                  <span class="rec-dot" id="recording-dot" hidden></span>
+                  <span class="timer" id="recording-time">00:00</span>
+                  <span class="level" id="level" hidden><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></span>
+                </div>
+                <span id="text-count" class="count">0 / 20 000</span>
+                <button type="button" id="pause-button" class="icon-btn" hidden aria-label="Mettre en pause">
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+                  <svg class="i-resume" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>
+                </button>
+                <button type="button" id="stop-button" class="mic-btn done" hidden aria-label="Terminer l'enregistrement">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 16.2-4.2-4.2-1.4 1.4 5.6 5.6 11-11-1.4-1.4z"/></svg>
+                </button>
+                <button type="button" id="record-button" class="mic-btn" aria-label="Enregistrer une note vocale" title="Enregistrer une note vocale">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1a7 7 0 0 0 6-6.9z"/></svg>
+                </button>
+              </div>
             </div>
+
+            <p id="audio-status" class="field-help" role="status"></p>
+            <ul id="file-list" class="file-list" aria-live="polite"></ul>
+            <section id="microphone-guidance" class="mic-guidance" role="status" hidden>
+              <h3 id="microphone-title">Microphone non autorisé</h3>
+              <p id="microphone-message">Autorisez le microphone dans les réglages Safari pour enregistrer votre note.</p>
+              <div class="mic-actions">
+                <button type="button" id="retry-microphone" class="btn-sm">Réessayer</button>
+                <button type="button" id="microphone-help" class="btn-sm quiet" aria-expanded="false" aria-controls="microphone-instructions">Comment l'autoriser ?</button>
+              </div>
+              <div id="microphone-instructions" class="mic-instructions" hidden>
+                <p><strong>Sur iPhone / Safari :</strong> ouvrez le menu <strong>aA</strong> dans la barre d'adresse, puis <strong>Réglages du site web</strong>, <strong>Microphone</strong>, <strong>Autoriser</strong>. Revenez ensuite ici et choisissez « Réessayer ».</p>
+                <p>Si nécessaire, ouvrez <strong>Réglages iPhone</strong>, <strong>Safari</strong>, <strong>Microphone</strong> et choisissez <strong>Autoriser</strong>.</p>
+              </div>
+            </section>
+            <p class="composer-alt">
+              <span>Note vocale de 4 minutes au maximum. Documents : PDF, Word, texte ou image, 10 Mo chacun.</span>
+              <label for="audio-file" class="text-link">Importer un fichier audio</label>
+              <input id="audio-file" type="file" accept="audio/*" class="sr-only" />
+              <span id="audio-file-name" class="field-help" aria-live="polite"></span>
+            </p>
           </fieldset>
 
           <fieldset class="form-step">
-            <legend><b>02</b> <span>Objet de la contribution</span></legend>
-            <p class="step-hint">Une contribution par thématique. Si votre proposition touche deux sujets, déposez deux contributions.</p>
-            <div class="fields">
+            <legend><span>Le sujet</span></legend>
+                        <div class="fields">
               <label class="field">Thématique
                 <select name="theme" required>
                   <option value="">Choisir une thématique</option>
@@ -107,63 +140,43 @@
           </fieldset>
 
           <fieldset class="form-step">
-            <legend><b>03</b> <span>Votre contribution</span></legend>
-            <p class="step-hint">Un format au minimum est requis. Vous pouvez les combiner : un texte court accompagné d'un document, par exemple.</p>
-
-            <section class="method">
-              <h3><b>Format A</b> Écrire votre proposition</h3>
-              <p>Décrivez le constat, la proposition et l'effet attendu. Vingt mille caractères au maximum.</p>
-              <label class="field">Texte de la contribution
-                <textarea name="textContent" maxlength="20000" rows="8" aria-describedby="text-count" placeholder="Constat observé, proposition, résultat attendu…"></textarea>
+            <legend><span>Qui êtes-vous ?</span></legend>
+            <p class="step-hint">Pour traiter votre proposition et vous recontacter si besoin. Rien n’est publié.</p>
+            <div class="fields">
+              <label class="field">Prénom<input name="firstName" type="text" autocomplete="given-name" required maxlength="80" /></label>
+              <label class="field">Nom<input name="lastName" type="text" autocomplete="family-name" required maxlength="80" /></label>
+              <label class="field">Adresse électronique<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+              <label class="field">Pays de résidence<input name="country" type="text" autocomplete="country-name" required maxlength="100" value="République démocratique du Congo" /></label>
+              <label class="field">Ville ou territoire<input name="city" type="text" autocomplete="address-level2" required maxlength="100" /></label>
+              <label class="field" id="province-field">Province concernée <span class="hint">facultatif</span>
+                <select name="province">
+                  <option value="">Sélectionner une province</option>
+                  <option>Bas-Uele</option><option>Équateur</option><option>Haut-Katanga</option><option>Haut-Lomami</option>
+                  <option>Haut-Uele</option><option>Ituri</option><option>Kasaï</option><option>Kasaï-Central</option>
+                  <option>Kasaï-Oriental</option><option>Kinshasa</option><option>Kongo-Central</option><option>Kwango</option>
+                  <option>Kwilu</option><option>Lomami</option><option>Lualaba</option><option>Mai-Ndombe</option>
+                  <option>Maniema</option><option>Mongala</option><option>Nord-Kivu</option><option>Nord-Ubangi</option>
+                  <option>Sankuru</option><option>Sud-Kivu</option><option>Sud-Ubangi</option><option>Tanganyika</option>
+                  <option>Tshopo</option><option>Tshuapa</option><option>Hors du territoire national</option>
+                </select>
               </label>
-              <p id="text-count" class="count">0 / 20 000 caractères</p>
-            </section>
-
-            <section class="method">
-              <h3><b>Format B</b> Enregistrer une note vocale</h3>
-              <p>Parlez dans la langue de votre choix, quatre minutes au maximum. Vous pouvez mettre en pause puis reprendre sans perdre l'enregistrement.</p>
-              <div class="recorder-actions">
-                <button type="button" id="record-button" class="btn-sm">Démarrer l'enregistrement</button>
-                <button type="button" id="pause-button" class="btn-sm" hidden>Mettre en pause</button>
-                <button type="button" id="stop-button" class="btn-sm" hidden>Terminer</button>
-                <span class="timer" id="recording-time" aria-live="off">00:00</span>
-                <span class="rec-dot" id="recording-dot" hidden aria-hidden="true"></span>
-              </div>
-              <div class="level" id="level" hidden aria-hidden="true"><span>Niveau du micro</span><b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div>
-              <audio id="audio-preview" controls preload="metadata" hidden></audio>
-              <p><button type="button" id="remove-audio" class="btn-sm quiet" hidden>Supprimer et recommencer</button></p>
-              <p id="audio-status" class="field-help" role="status"></p>
-              <section id="microphone-guidance" class="mic-guidance" role="status" hidden>
-                <h4 id="microphone-title">Microphone non autorisé</h4>
-                <p id="microphone-message">Autorisez le microphone dans les réglages Safari pour enregistrer votre note.</p>
-                <div class="mic-actions">
-                  <button type="button" id="retry-microphone" class="btn-sm">Réessayer</button>
-                  <button type="button" id="microphone-help" class="btn-sm quiet" aria-expanded="false" aria-controls="microphone-instructions">Comment l'autoriser ?</button>
-                </div>
-                <div id="microphone-instructions" class="mic-instructions" hidden>
-                  <p><strong>Sur iPhone / Safari :</strong> ouvrez le menu <strong>aA</strong> dans la barre d'adresse, puis <strong>Réglages du site web</strong> → <strong>Microphone</strong> → <strong>Autoriser</strong>. Revenez ensuite ici et choisissez « Réessayer ».</p>
-                  <p>Si nécessaire, ouvrez <strong>Réglages iPhone</strong> → <strong>Safari</strong> → <strong>Microphone</strong> et choisissez <strong>Autoriser</strong>.</p>
-                </div>
-              </section>
-              <div class="audio-import">
-                <p>Vous préférez enregistrer autrement ?</p>
-                <label for="audio-file" class="btn-sm">Importer un fichier audio</label>
-                <input id="audio-file" type="file" accept="audio/*" />
-                <span id="audio-file-name" class="field-help" aria-live="polite"></span>
-              </div>
-            </section>
-
-            <section class="method">
-              <h3><b>Format C</b> Joindre un document</h3>
-              <p>Cinq fichiers au maximum, 10 Mo par fichier. Formats acceptés : PDF, DOC, DOCX, TXT, JPG, PNG.</p>
-              <label class="dropzone" for="files">
-                <strong>Choisir des fichiers</strong>
-                <span>ou déposez-les dans ce cadre</span>
-                <input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,image/jpeg,image/png" />
+            </div>
+            <details class="more-fields">
+              <summary>Ajouter un téléphone ou votre qualité <span class="hint">facultatif</span></summary>
+              <div class="fields">
+              <label class="field">Téléphone ou WhatsApp <span class="hint">facultatif</span><input name="phone" type="tel" autocomplete="tel" maxlength="40" /></label>
+              <label class="field">Vous contribuez en tant que <span class="hint">facultatif</span>
+                <select name="profile">
+                  <option value="">Sélectionner</option>
+                  <option>Citoyen</option><option>Diaspora</option><option>Société civile</option><option>Association</option>
+                  <option>Jeunesse</option><option>Organisation de femmes</option><option>Expert</option><option>Entrepreneur</option>
+                  <option>Autorité coutumière</option><option>Confession religieuse</option><option>Autre</option>
+                </select>
               </label>
-              <ul id="file-list" class="file-list" aria-live="polite"></ul>
-            </section>
+              </div>
+            </details>
           </fieldset>
+
 
           <label class="consent">
             <input name="consent" type="checkbox" value="on" required />
@@ -173,7 +186,7 @@
           <p id="form-error" class="form-alert" role="alert"></p>
 
           <div class="form-submit">
-            <button class="btn btn-primary" type="submit">Envoyer ma contribution <span class="arw" aria-hidden="true">→</span></button>
+            <button class="btn btn-primary btn-send" type="submit">Envoyer ma contribution</button>
             <button class="link" type="button" id="open-notice">Lire la notice de traitement</button>
             <span class="note">Une référence de suivi vous sera remise à l'écran.</span>
           </div>
@@ -184,6 +197,7 @@
             <h2>Avant d'envoyer</h2>
             <ul>
               <li>Un seul format suffit : texte, note vocale ou document.</li>
+              <li>Une contribution par sujet.</li>
               <li>Indiquez un fait précis plutôt qu'un constat général.</li>
               <li>Précisez le territoire ou la ville concernée.</li>
               <li>Le dépôt est gratuit et ne demande aucun document officiel.</li>

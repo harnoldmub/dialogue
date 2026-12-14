@@ -43,45 +43,24 @@ input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{b
 .count{margin-top:8px;font:400 12px var(--sans);color:var(--muted);text-align:right}
 
 /* — Formats de contribution — */
-.method{border-top:1px solid var(--line-soft);padding-top:24px;margin-top:24px}
-.method:first-of-type{border-top:0;padding-top:0;margin-top:0}
-.method h3{font-size:16px;display:flex;align-items:baseline;gap:12px}
-.method h3 b{font:500 12px var(--sans);letter-spacing:.08em;color:var(--blue-mid)}
-.method>p{margin:8px 0 16px;font-size:14px;color:var(--muted);max-width:680px}
-.recorder-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .timer{font:500 14px var(--sans);color:var(--muted);font-variant-numeric:tabular-nums}
 .rec-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.6s infinite}
-.level{display:flex;gap:8px;align-items:center;margin-top:16px;font-size:12px;color:var(--muted)}
-.level span{font-family:var(--sans);letter-spacing:.08em;text-transform:uppercase}
-.level b{display:flex;gap:3px;align-items:flex-end;height:22px;font-weight:400}
-.level i{display:block;width:6px;height:4px;border-radius:2px;background:var(--line-soft);transition:height .08s linear,background .08s linear}
-.level i.on{background:var(--blue-mid)}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 audio{width:100%;max-width:420px;margin-top:16px}
 .field-help{margin-top:12px;font-size:13px;color:var(--muted)}
 .field-help.warn{color:var(--red)}
 .mic-guidance{max-width:560px;margin-top:16px;border:1px solid #e4aab0;border-radius:var(--radius);background:#fdf6f6;padding:16px;color:#57111b}
-.mic-guidance h4{font-size:16px;margin:0 0 6px;color:#8f0f1d}
+.mic-guidance h3{font-size:16px;margin:0 0 6px;color:#8f0f1d}
 .mic-guidance p{margin:0;font-size:14px;line-height:1.55;color:#57111b}
 .mic-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .mic-actions .btn-sm{border-color:#d98992;background:#fff}
 .mic-instructions{margin-top:14px;padding-top:14px;border-top:1px solid #ecc9cd}
 .mic-instructions p+p{margin-top:10px}
-.audio-import{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:16px}
-.audio-import p{width:100%;margin:0;font-size:13px;color:var(--muted)}
-.audio-import input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
-.audio-import label{display:inline-flex;align-items:center}
-.audio-import .field-help{margin:0}
 .btn-sm{padding:8px 12px;font-size:14px;font-weight:600;border:1px solid var(--line);border-radius:var(--radius);background:#fff;cursor:pointer;transition:border-color .25s var(--ease),background .25s var(--ease)}
 .btn-sm:hover{border-color:var(--blue);background:var(--pale)}
 .btn-sm.quiet{border-color:transparent;color:var(--muted);text-decoration:underline;padding-left:4px;padding-right:4px}
 .btn-sm.quiet:hover{color:var(--red);background:none}
 
-.dropzone{position:relative;display:grid;gap:4px;justify-items:start;border:1px dashed var(--line);border-radius:var(--radius);padding:24px;background:var(--pale);cursor:pointer;transition:border-color .25s var(--ease),background .25s var(--ease)}
-.dropzone:hover,.dropzone.over{border-color:var(--blue-mid);background:var(--pale-2)}
-.dropzone strong{font-size:14px}
-.dropzone span{font-size:13px;color:var(--muted)}
-.dropzone input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .file-list{margin-top:12px;display:grid;gap:8px}
 .file-list li{display:flex;align-items:center;gap:16px;justify-content:space-between;border:1px solid var(--line);border-radius:var(--radius);padding:8px 12px;font-size:14px;background:#fff}
 .file-list small{color:var(--muted)}
@@ -125,3 +104,83 @@ audio{width:100%;max-width:420px;margin-top:16px}
   .form-step{padding:16px}
   .reference{font-size:20px}
 }
+
+
+/* — Zone de saisie façon messagerie : texte, trombone, micro — */
+.composer{position:relative;border:1.5px solid var(--line-strong);border-radius:24px;background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.composer:focus-within{border-color:var(--link);box-shadow:0 0 0 3px rgba(0,57,165,.12)}
+.composer.over{border-color:var(--link);background:var(--pale-2)}
+.composer textarea{display:block;width:100%;min-height:120px;margin:0;padding:18px 20px 8px;border:0;border-radius:24px 24px 0 0;background:transparent;font-size:17px;line-height:1.5;resize:vertical;outline:none;box-shadow:none}
+.composer textarea:focus{outline:none;box-shadow:none}
+.composer-bar{display:flex;align-items:center;gap:8px;min-height:64px;padding:8px 10px 10px 12px}
+.composer .count{margin:0 4px 0 auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Boutons-icônes */
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--blue);font-size:14px;font-weight:600;cursor:pointer;transition:background .2s var(--ease)}
+.icon-btn:hover{background:var(--pale-2)}
+.icon-btn svg{width:22px;height:22px;fill:currentColor;flex:none}
+.attach{position:relative}
+.attach input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.attach:focus-within{outline:3px solid var(--link);outline-offset:2px}
+#pause-button .i-resume,#pause-button.paused .i-pause{display:none}
+#pause-button.paused .i-resume{display:block}
+
+/* Gros bouton micro */
+.mic-btn{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--link);color:#fff;cursor:pointer;transition:background .2s var(--ease),transform .15s var(--ease)}
+.mic-btn svg{width:26px;height:26px;fill:currentColor}
+.mic-btn:hover{background:var(--blue)}
+.mic-btn:active{transform:scale(.94)}
+.mic-btn:disabled{background:var(--line-strong);cursor:not-allowed}
+.mic-btn.done{background:#128a47}
+.mic-btn.done:hover{background:#0d6b37}
+
+/* Enregistrement en cours : le trombone et le compteur s'effacent, l'onde et le chrono apparaissent */
+.voice-live{display:none;align-items:center;gap:10px;min-width:0;flex:1;padding-left:6px}
+.composer[data-voice="recording"] .voice-live,.composer[data-voice="paused"] .voice-live,.composer[data-voice="finalizing"] .voice-live{display:flex}
+.composer[data-voice="recording"] .attach,.composer[data-voice="paused"] .attach,.composer[data-voice="finalizing"] .attach,
+.composer[data-voice="recording"] .count,.composer[data-voice="paused"] .count,.composer[data-voice="finalizing"] .count{display:none}
+.composer[data-voice="recording"] #pause-button,.composer[data-voice="paused"] #pause-button{margin-left:auto}
+.rec-dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+.timer{flex:none;font:600 16px var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.level{display:flex;align-items:center;min-width:0;overflow:hidden;flex:1}
+.level b{display:flex;gap:3px;align-items:center;height:28px}
+.level i{display:block;flex:none;width:3px;height:3px;border-radius:2px;background:var(--line-strong);transition:height .09s linear}
+.level i.on{background:var(--link)}
+.composer[data-voice="paused"] .timer{color:var(--muted)}
+
+/* Bulle de note vocale */
+.voice-note{display:flex;align-items:center;gap:12px;margin:4px 12px 0;padding:8px 8px 8px 8px;border-radius:20px;background:var(--pale-2)}
+.voice-note[hidden]{display:none}
+.vn-play{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--link);color:#fff;cursor:pointer}
+.vn-play svg{width:22px;height:22px;fill:currentColor}
+.vn-play .i-pause,.vn-play.playing .i-play{display:none}
+.vn-play.playing .i-pause{display:block}
+.vn-wave{display:flex;align-items:center;gap:2px;flex:1;min-width:0;height:30px;overflow:hidden}
+.vn-wave i{display:block;flex:1;max-width:4px;min-width:2px;border-radius:2px;background:#9fb3d8}
+.vn-wave i.played{background:var(--link)}
+.vn-time{flex:none;font:600 14px var(--sans);color:var(--blue);font-variant-numeric:tabular-nums;min-width:38px;text-align:right}
+.vn-delete{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer}
+.vn-delete svg{width:20px;height:20px;fill:currentColor}
+.vn-delete:hover{background:#fbe9eb;color:var(--red)}
+
+/* Aides secondaires */
+.composer-alt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-top:12px;font-size:13px;color:var(--muted)}
+.text-link{color:var(--link);font-weight:600;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.composer-alt:focus-within .text-link{outline:3px solid var(--link);outline-offset:2px}
+#audio-status:empty{display:none}
+#audio-status{margin-top:10px}
+
+/* Champs facultatifs repliés */
+.more-fields{margin-top:16px;border-top:1px solid var(--line-soft);padding-top:12px}
+.more-fields summary{cursor:pointer;padding:8px 0;font-size:15px;font-weight:600;color:var(--link)}
+.more-fields summary .hint{font-weight:400}
+.more-fields .fields{margin-top:12px}
+
+/* Bouton d'envoi : grand, clair, pleine largeur sur mobile */
+.btn-send{min-height:56px;padding:14px 32px;font-size:17px}
+@media(max-width:760px){
+  .form-submit .btn-send{width:100%}
+  .composer textarea{font-size:16px;min-height:110px}
+  .attach-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){.rec-dot{animation:none}.level i{transition:none}}

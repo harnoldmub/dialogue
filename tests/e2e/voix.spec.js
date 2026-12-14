@@ -33,7 +33,7 @@ test('importe, écoute et conserve une note après un import refusé ou un envoi
   await expect(page.locator('#form-error')).toContainText('temporairement');
   await expect(page.locator('#audio-preview')).toHaveAttribute('src', previousUrl);
   await page.locator('#remove-audio').click();
-  await expect(page.locator('#audio-preview')).toBeHidden();
+  await expect(page.locator('#voice-note')).toBeHidden();
   await expect(page.locator('#audio-file-name')).toBeEmpty();
 });
 
@@ -79,7 +79,7 @@ test('arrête à quatre minutes hors pauses et attend le dernier fragment', asyn
   await expect(page.locator('#audio-status')).toContainText('Finalisation');
   await expect(page.getByRole('button', { name: 'Envoyer ma contribution' })).toBeDisabled();
   await page.clock.runFor(1000);
-  await expect(page.locator('#audio-preview')).toBeVisible();
+  await expect(page.locator('#voice-note')).toBeVisible();
   await expect(page.locator('#audio-status')).toContainText('04:00');
   await expect(page.getByRole('button', { name: 'Envoyer ma contribution' })).toBeEnabled();
   expect(await page.evaluate(() => window.microphoneRequests)).toBe(1);
