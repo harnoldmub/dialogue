@@ -105,7 +105,7 @@ audio{width:100%;max-width:420px;margin-top:16px}
 
 /* — Zone de saisie façon messagerie : texte, trombone, micro — */
 .composer{position:relative;border:1.5px solid var(--line-strong);border-radius:24px;background:#fff;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
-.composer:focus-within{border-color:var(--link);box-shadow:0 0 0 3px rgba(11,110,180,.14)}
+.composer:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px rgba(6,137,210,.16)}
 .composer.over{border-color:var(--link);background:var(--pale-2)}
 .composer textarea{display:block;width:100%;min-height:120px;margin:0;padding:18px 20px 8px;border:0;border-radius:24px 24px 0 0;background:transparent;font-size:17px;line-height:1.5;resize:vertical;outline:none;box-shadow:none}
 .composer textarea:focus{outline:none;box-shadow:none}
@@ -123,7 +123,7 @@ audio{width:100%;max-width:420px;margin-top:16px}
 #pause-button.paused .i-resume{display:block}
 
 /* Gros bouton micro */
-.mic-btn{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--link);color:#fff;cursor:pointer;transition:background .2s var(--ease),transform .15s var(--ease)}
+.mic-btn{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:var(--sky);color:#fff;cursor:pointer;transition:background .2s var(--ease),transform .15s var(--ease)}
 .mic-btn svg{width:26px;height:26px;fill:currentColor}
 .mic-btn:hover{background:var(--blue)}
 .mic-btn:active{transform:scale(.94)}
@@ -148,7 +148,7 @@ audio{width:100%;max-width:420px;margin-top:16px}
 /* Bulle de note vocale */
 .voice-note{display:flex;align-items:center;gap:12px;margin:4px 12px 0;padding:8px 8px 8px 8px;border-radius:20px;background:var(--pale-2)}
 .voice-note[hidden]{display:none}
-.vn-play{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--link);color:#fff;cursor:pointer}
+.vn-play{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--sky);color:#fff;cursor:pointer}
 .vn-play svg{width:22px;height:22px;fill:currentColor}
 .vn-play .i-pause,.vn-play.playing .i-play{display:none}
 .vn-play.playing .i-pause{display:block}
