@@ -9,3 +9,6 @@ data/
 !.env.example
 test-results/
 playwright-report/
+
+# Polices sous licence : fichiers source non versionnés
+design/fonts/

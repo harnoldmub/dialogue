@@ -118,12 +118,13 @@ function shell(){
     </aside>
     <div class="main">
       <header class="topbar">
-        <div><h1 id="view-title">Administration</h1><p class="view-subtitle" id="view-subtitle"></p></div>
-        <div class="user"><span><strong>${esc(state.user.displayName)}</strong><br>${esc(ROLE_LABELS[state.user.role] || state.user.role)}</span><button class="btn subtle" id="logout">Déconnexion</button></div>
+        <img class="print-brand" src="/assets/logo-dialogue-national-noir.png" width="635" height="240" alt="Dialogue national" /><div><h1 id="view-title">Administration</h1><p class="view-subtitle" id="view-subtitle"></p></div>
+        <div class="user"><span><strong>${esc(state.user.displayName)}</strong><br>${esc(ROLE_LABELS[state.user.role] || state.user.role)}</span><button class="btn subtle" id="print-view" type="button">Imprimer</button><button class="btn subtle" id="logout">Déconnexion</button></div>
       </header>
       <section class="content" id="view" tabindex="-1"></section>
     </div>
   </div>`;
+  app.querySelector('#print-view').onclick = () => window.print();
   app.querySelector('#logout').onclick = async () => {
     await api('/api/admin/auth/logout', { method: 'POST' }).catch(() => {});
     state.user = null;

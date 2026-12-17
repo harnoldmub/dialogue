@@ -282,3 +282,23 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* Charte : les petits titres de panneaux restent en Barlow ; Bebas Neue réservée aux grands titres. */
 .aside-card h2,.notice-head h2,.chatbot-messages h2,.static-page h2{font-family:var(--sans);font-weight:700;letter-spacing:-.005em;line-height:1.25}
+
+/* — Impression — documents en noir et blanc avec le logo noir (accusé de dépôt, mentions, pages). */
+.print-only{display:none}
+@media print{
+  @page{margin:16mm 14mm}
+  :root{color:#000;background:#fff}
+  body{background:#fff}
+  .print-only{display:block}
+  .state-band,.flag-stripe,.skip,.menu-toggle,.main-nav,.header-action,.chatbot,.chatbot-launch,.hero-cue,.hero-credit,.site-footer,.breadcrumb,.confirmation-actions,.notice-modal{display:none!important}
+  .site-header{position:static;border-bottom:1px solid #000;margin-bottom:12mm}
+  .header-inner{min-height:0;padding-block:0 6mm}
+  .brand-logo{content:url(/assets/logo-dialogue-national-noir.png);height:22mm;max-width:none}
+  h1,h2,h3,p,li,dt,dd,strong{color:#000!important}
+  a{color:#000;text-decoration:none}
+  .js .reveal{opacity:1;transform:none}
+  .section,.section.navy,.statement,.closing{background:#fff!important;color:#000!important;padding-block:8mm}
+  .confirmation{padding:0;max-width:none}
+  .receipt-kind{font:600 11pt var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4mm}
+  .confirmation .reference{display:inline-block;border:1.5pt solid #000;background:#fff;padding:3mm 5mm;margin:4mm 0}
+}

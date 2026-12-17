@@ -1,6 +1,7 @@
 import './style.css';
 import './identity.css';
 import './participer.css';
+import './nav.js';
 import './countries.css';
 import { COUNTRY_CODES } from './countries.js';
 
@@ -644,6 +645,7 @@ form.addEventListener('submit', async event => {
     document.querySelector('#reference').textContent = payload.reference;
     document.querySelector('.form-layout').hidden = true;
     document.querySelector('#intro').hidden = true;
+    document.querySelector('#receipt-date').textContent = `Accusé édité le ${new Date().toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}.`;
     const confirmation = document.querySelector('#confirmation');
     confirmation.hidden = false;
     confirmation.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -656,3 +658,6 @@ form.addEventListener('submit', async event => {
     submitButton.innerHTML = 'Envoyer ma contribution <span class="arw" aria-hidden="true">→</span>';
   }
 });
+
+/* Accusé de dépôt : impression avec le logo noir (voir @media print). */
+document.querySelector('#print-receipt')?.addEventListener('click', () => window.print());

@@ -1,20 +1,8 @@
 import './style.css';
 import './identity.css';
+import './nav.js';
 
 document.documentElement.classList.add('js');
-
-/* Navigation mobile — la barre reste visible, seul le panneau se déplie. */
-const menu = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
-menu?.addEventListener('click', () => {
-  const open = menu.getAttribute('aria-expanded') === 'true';
-  menu.setAttribute('aria-expanded', String(!open));
-  nav.classList.toggle('open', !open);
-});
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menu?.setAttribute('aria-expanded', 'false');
-}));
 
 /* Thématiques — accordéon compact sur téléphone, toutes les fiches restent visibles sur grand écran. */
 const themes = document.querySelector('.themes');
@@ -162,17 +150,3 @@ document.querySelectorAll('#open-apercu, [data-open-apercu]').forEach(trigger =>
 document.querySelectorAll('#close-apercu, [data-close-apercu]').forEach(button => button.addEventListener('click', () => apercu.close()));
 apercu?.addEventListener('click', event => { if (event.target === apercu) apercu.close(); });
 
-/* Repérage de la section courante dans la navigation. */
-const links = [...document.querySelectorAll('.main-nav a[href^="#"]')];
-const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
-if (sections.length) {
-  const spy = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      links.forEach(link => link.removeAttribute('aria-current'));
-      const active = links.find(link => link.getAttribute('href') === `#${entry.target.id}`);
-      active?.setAttribute('aria-current', 'true');
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  sections.forEach(section => spy.observe(section));
-}

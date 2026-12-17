@@ -35,11 +35,18 @@
       </div>
     </div>
 
-    <header class="page-header">
-      <div class="wrap">
+    <header class="site-header">
+      <div class="wrap header-inner">
         <a class="brand" href="/" aria-label="Dialogue national, accueil"><img class="brand-logo" src="/assets/logo-dialogue-national.png" width="634" height="240" alt="Dialogue national" />
         </a>
-        <a class="back" href="/">Retour à l'accueil</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <i aria-hidden="true"></i></button>
+        <nav class="main-nav" id="nav" aria-label="Navigation principale">
+          <a href="/#dialogue">Le Dialogue</a>
+          <a href="/#thematiques">Thématiques</a>
+          <a href="/participer">Participer</a>
+          <a href="/#documents">Documents</a>
+        </nav>
+        <a class="btn btn-primary header-action" href="/participer">Déposer une contribution</a>
       </div>
     </header>
 
@@ -231,11 +238,15 @@
       </dialog>
 
       <div class="wrap">
-        <section id="confirmation" class="confirmation" hidden>          <h1>Votre contribution a bien été enregistrée.</h1>
+        <section id="confirmation" class="confirmation" hidden>
+          <p class="print-only receipt-kind">Accusé de dépôt</p>
+          <h1>Votre contribution a bien été enregistrée.</h1>
           <p>Conservez la référence ci-dessous. Elle identifie votre dépôt en cas de question ultérieure.</p>
           <strong class="reference" id="reference"></strong>
+          <p class="print-only" id="receipt-date"></p>
           <p>Votre contribution est désormais vérifiée puis classée par thématique et par province avant d'être versée aux travaux du Dialogue national.</p>
           <div class="confirmation-actions">
+            <button class="btn btn-primary" type="button" id="print-receipt">Imprimer l’accusé de dépôt</button>
             <a class="btn btn-outline" href="/participer">Déposer une autre contribution</a>
             <a class="link" href="/">Retour à l'accueil</a>
           </div>
