@@ -188,10 +188,16 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* — Appel final — */
 .closing{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end}
-/* Bandeau final : l’anneau du logo en motif, rogné dans l’angle haut droit. */
-.section.navy:has(.closing){position:relative;overflow:hidden}
-.section.navy:has(.closing)::after{content:"";position:absolute;z-index:0;right:-120px;top:-170px;width:340px;aspect-ratio:1;background:url(/assets/icone-dialogue-national.png) center/contain no-repeat;pointer-events:none}
-@media (max-width:1100px){.section.navy:has(.closing)::after{display:none}}
+/* Anneau du logo en grand motif, rogné par le bord : bandeau final, conviction, encadré marine. */
+.section.navy:has(.closing),.statement,.aside-note{position:relative;overflow:hidden;isolation:isolate}
+.section.navy:has(.closing)::after,.statement::after,.aside-note::after{content:"";position:absolute;z-index:-1;aspect-ratio:1;background:center/contain no-repeat;pointer-events:none}
+.section.navy:has(.closing)::after{right:-140px;top:50%;width:520px;transform:translateY(-50%);background-image:url(/assets/icone-dialogue-national.png);opacity:.45}
+.statement::after{right:-120px;top:50%;width:560px;transform:translateY(-50%);background-image:url(/assets/icone-dialogue-national-marine.png);opacity:.14}
+.aside-note::after{right:-90px;bottom:-90px;width:240px;background-image:url(/assets/icone-dialogue-national.png);opacity:.35}
+@media (max-width:760px){
+  .section.navy:has(.closing)::after{right:-120px;width:340px}
+  .statement::after{right:-140px;width:360px}
+}
 .closing>*{position:relative;z-index:1}
 .closing .btn-ghost-light{background:var(--gold);border-color:var(--gold);color:var(--blue);font-weight:600}
 .closing .btn-ghost-light::before{background:#fff}
@@ -314,7 +320,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .print-only{display:block}
   .state-band,.flag-stripe,.skip,.menu-toggle,.main-nav,.header-action,.chatbot,.chatbot-launch,.hero-cue,.hero-credit,.site-footer,.breadcrumb,.confirmation-actions,.notice-modal{display:none!important}
   .site-header{position:static;border-bottom:1px solid #000;margin-bottom:12mm}
-  .section.navy::after{display:none}
+  .section.navy::after,.statement::after,.aside-note::after{display:none}
   .header-inner{min-height:0;padding-block:0 6mm}
   .brand-logo{content:url(/assets/logo-dialogue-national-noir.png);height:22mm;max-width:none}
   h1,h2,h3,p,li,dt,dd,strong{color:#000!important}
