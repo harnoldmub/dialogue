@@ -3,7 +3,8 @@
    jaune et rouge (anneau). Le marine porte les fonds sombres et les titres ; le bleu
    d’action est un bleu ciel assombri pour rester lisible (5,4:1 sur blanc) ; le jaune
    sert d’accent sur fond marine uniquement ; le rouge est réservé aux erreurs.
-   Typographie : Bebas Neue pour les grands titres, Barlow pour le texte. */
+   Typographie : Rosario (Google Fonts), la plus proche de Faber Sans, police du logo.
+   Remplacer par Faber Sans dès que la version complète sous licence web est disponible. */
 
 /* — Jetons — */
 :root{
@@ -12,8 +13,8 @@
   --ink:#13253d;--body:#24364f;--muted:#4a5a70;--line:#d5dfea;--line-soft:#e8eef5;--line-strong:#b3c2d4;
   --paper:#fff;--pale:#f3f7fb;--pale-2:#e8f3fb;
   --on-navy:#d3e1f1;--on-navy-muted:#a8c0de;
-  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",sans-serif;
-  --sans:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --display:"Rosario","Faber Sans","Gill Sans","Segoe UI",sans-serif;
+  --sans:"Rosario","Faber Sans","Gill Sans","Segoe UI",sans-serif;
   --radius:2px;--tricolore:linear-gradient(90deg,var(--sky) 0 33.333%,var(--gold) 33.333% 66.666%,var(--red) 66.666% 100%);
   --wrap:1180px;--gutter:clamp(20px,5vw,64px);--ease:cubic-bezier(.32,.72,0,1);
   font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--paper);
@@ -27,8 +28,8 @@ img{max-width:100%;display:block}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:1px}
 h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.005em;line-height:1.2;text-wrap:balance}
-/* Titres de la charte : Bebas Neue, capitales étroites */
-h1,h2{font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:.98}
+/* Grands titres : Rosario gras (proche de Faber Sans, police du logo) */
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.02em;line-height:1.04}
 p{margin:0;text-wrap:pretty}
 ul,ol{margin:0;padding:0;list-style:none}
 [hidden]{display:none!important}
@@ -46,7 +47,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .eyebrow.on-navy{color:var(--on-navy-muted)}.eyebrow.on-navy b{color:var(--gold)}
 .lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:680px}
 .section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:32px 64px;align-items:end;margin-bottom:48px}
-.section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:52px;line-height:.98;max-width:720px}
+.section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:46px;line-height:1.06;max-width:720px}
 .section-head p{color:var(--muted);font-size:16px}
 .rule{height:1px;background:var(--line);border:0;margin:0}
 
@@ -97,7 +98,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero>img{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
 .hero-scrim{position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(18,52,98,.62),rgba(18,52,98,.18) 40%,rgba(18,52,98,.88))}
 .hero-inner{display:grid;gap:32px;justify-items:start}
-.hero h1{font-size:128px;line-height:.92;text-wrap:nowrap;letter-spacing:.005em}
+.hero h1{font-size:96px;line-height:.98;text-wrap:nowrap;letter-spacing:-.03em}
 .hero-cue{display:inline-flex;align-items:center;gap:12px;font:500 12px var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:8px}
 .hero-cue:hover{border-color:#fff}
 .hero-credit{position:absolute;right:var(--gutter);bottom:16px;font-size:12px;color:rgba(255,255,255,.7)}
@@ -113,7 +114,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .figures{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .figures li{padding:24px;border-right:1px solid var(--line);background:#fff}
 .figures li:last-child{border-right:0}
-.figures strong{display:block;font-family:var(--display);font-size:48px;line-height:1;font-weight:400;letter-spacing:.01em;color:var(--blue)}
+.figures strong{display:block;font-family:var(--display);font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--blue)}
 .process-markers strong{font-size:32px;line-height:1}
 .figures span{display:block;margin-top:8px;font-size:14px;color:var(--muted)}
 
@@ -130,7 +131,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* — Déclaration (révélation mot à mot) — */
 .statement{padding:96px 0;background:var(--gold)}
-.statement p{font-family:var(--display);font-size:52px;line-height:1;font-weight:400;letter-spacing:.01em;max-width:680px;color:var(--blue)}
+.statement p{font-family:var(--display);font-size:40px;line-height:1.15;font-weight:600;letter-spacing:-.015em;max-width:680px;color:var(--blue)}
 .js .statement .w{color:rgba(27,75,133,.28);transition:color .7s var(--ease)}
 .js .statement .w.on{color:var(--blue)}
 
@@ -223,8 +224,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .js .reveal.shown{opacity:1;transform:none}
 
 @media(max-width:1200px){
-  .hero h1{font-size:96px}
-  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:44px}
+  .hero h1{font-size:76px}
+  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:40px}
 }
 @media(max-width:1000px){
   .header-inner{gap:16px}
@@ -245,9 +246,9 @@ ul,ol{margin:0;padding:0;list-style:none}
   .section{padding:48px 0}
   .statement{padding:64px 0}
   .hero{min-height:calc(100svh - 108px);padding:64px 0 64px}
-  .hero h1{font-size:64px;white-space:normal;overflow-wrap:anywhere}
+  .hero h1{font-size:50px;white-space:normal;overflow-wrap:anywhere}
   .hero-credit{left:var(--gutter);right:auto;bottom:16px;font-size:11px}
-  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1,.statement p{font-size:40px}
+  .section-head h2,.faq h2,.closing h2,.presentation h2,.form-intro h1{font-size:34px}.statement p{font-size:30px}
   .lead,.editorial-body{font-size:16px}
   .menu-toggle{display:inline-flex}
   .header-action{display:none}
@@ -280,7 +281,7 @@ ul,ol{margin:0;padding:0;list-style:none}
   .js .statement .w{color:var(--ink)}
 }
 
-/* Charte : les petits titres de panneaux restent en Barlow ; Bebas Neue réservée aux grands titres. */
+/* Petits titres de panneaux : taille et interlignage du texte courant. */
 .aside-card h2,.notice-head h2,.chatbot-messages h2,.static-page h2{font-family:var(--sans);font-weight:700;letter-spacing:-.005em;line-height:1.25}
 
 /* — Impression — documents en noir et blanc avec le logo noir (accusé de dépôt, mentions, pages). */
