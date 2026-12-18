@@ -91,3 +91,39 @@ test('affiche les noms de fichiers comme du texte @public', async ({ page }) => 
   await expect(page.locator('#file-list')).toContainText('<b>proposition</b>.txt');
   await expect(page.locator('#file-list b')).toHaveCount(0);
 });
+
+test('affiche le gros bouton parler sur téléphone et le masque après enregistrement', async ({ page, browserName }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/participer');
+  await expect(page.locator('#talk-button')).toBeHidden();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('#talk-button')).toBeVisible();
+  await expect(page.locator('.talk-or')).toBeVisible();
+
+  test.skip(browserName === 'webkit', 'Microphone non simulable sur WebKit');
+  await page.addInitScript(base64 => {
+    navigator.mediaDevices.getUserMedia = async () => new AudioContext().createMediaStreamDestination().stream;
+    window.MediaRecorder = class {
+      static isTypeSupported() { return true; }
+      constructor(stream) { this.stream = stream; this.state = 'inactive'; this.mimeType = 'audio/wav'; }
+      start() { this.state = 'recording'; }
+      stop() {
+        this.state = 'inactive';
+        this.ondataavailable({ data: new Blob([Uint8Array.from(atob(base64), c => c.charCodeAt(0))], { type: 'audio/wav' }) });
+        this.onstop();
+      }
+    };
+  }, wav(1).buffer.toString('base64'));
+  await page.reload();
+  await page.locator('#talk-button').click();
+  await expect(page.locator('#talk-button')).toBeHidden();
+  await expect(page.locator('.talk-or')).toBeHidden();
+  await expect(page.locator('#stop-button')).toBeVisible();
+  await page.locator('#stop-button').click();
+  await expect(page.locator('#voice-note')).toBeVisible();
+  await expect(page.locator('#talk-button')).toBeHidden();
+  await page.locator('#remove-audio').click();
+  await expect(page.locator('#voice-note')).toBeHidden();
+  await expect(page.locator('#talk-button')).toBeVisible();
+});

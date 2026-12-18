@@ -78,6 +78,8 @@ text.addEventListener('input', () => {
 
 /* — Format B : note vocale — */
 const record = document.querySelector('#record-button');
+const talk = document.querySelector('#talk-button');
+const talkOr = document.querySelector('.talk-or');
 const pause = document.querySelector('#pause-button');
 const stop = document.querySelector('#stop-button');
 const timer = document.querySelector('#recording-time');
@@ -116,7 +118,15 @@ function drawNoteWave(levels){
     voiceWave.append(bar);
   }
 }
-function setRecordingState(state){ composer.dataset.voice = state; }
+function setRecordingState(state){ composer.dataset.voice = state; syncTalk(); }
+/* Gros bouton « Appuyez pour parler » (téléphone) : visible tant qu’aucune note n’est en cours ou enregistrée. */
+function syncTalk(){
+  if (!talk) return;
+  const idle = !composer.dataset.voice || composer.dataset.voice === 'idle';
+  const show = idle && voiceNote.hidden;
+  talk.hidden = !show;
+  if (talkOr) talkOr.hidden = !show;
+}
 let recorder = null, elapsed = 0, ticker = null, previewUrl = null, isFinalizing = false;
 let requestingMicrophone = false, importingAudio = false;
 let capturedMs = 0, segmentStartedAt = 0;
@@ -251,6 +261,7 @@ const startTicker = () => {
 function syncAudioControls(){
   const busy = requestingMicrophone || importingAudio || isFinalizing || Boolean(recorder && recorder.state !== 'inactive');
   record.disabled = busy || sending;
+  if (talk) talk.disabled = busy || sending;
   retryMicrophone.disabled = busy || sending;
   audioFile.disabled = busy || sending;
   removeAudio.disabled = busy || sending;
@@ -265,7 +276,7 @@ function clearPreview(){
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = null;
   preview.hidden = true;
-  voiceNote.hidden = true;
+  voiceNote.hidden = true; syncTalk();
   voicePlay.classList.remove('playing');
 }
 function showRecording(blob){
@@ -275,7 +286,7 @@ function showRecording(blob){
   // peut dépasser 240 s alors que la capture a bien été arrêtée à la limite.
   preview.onerror = () => {
     preview.hidden = true;
-    voiceNote.hidden = true;
+    voiceNote.hidden = true; syncTalk();
     showMicrophoneGuidance({
       title: 'Lecture audio indisponible',
       message: "Cette note ne peut pas être lue sur cet appareil. Vous pouvez l'enregistrer autrement puis importer le fichier audio.",
@@ -285,7 +296,7 @@ function showRecording(blob){
     audioStatus.textContent = 'La note enregistrée ne peut pas être lue sur cet appareil.';
   };
   preview.src = previewUrl;
-  voiceNote.hidden = false;
+  voiceNote.hidden = false; syncTalk();
   drawNoteWave(noteLevels);
   voiceDuration.textContent = clock(audio.duration || elapsed);
   // Charge explicitement les métadonnées : indispensable sur Safari après un Blob récent.
@@ -437,6 +448,10 @@ if (!getUserMediaAvailable || !mediaRecorderAvailable) {
   });
 }
 record?.addEventListener('click', startRecording);
+talk?.addEventListener('click', () => {
+  startRecording();
+  composer.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+});
 setRecordingState('idle');
 /* Bulle de note vocale : lecture, progression sur l'onde, durée restante. */
 voicePlay?.addEventListener('click', () => {

@@ -181,3 +181,52 @@ audio{width:100%;max-width:420px;margin-top:16px}
   .attach-label{display:none}
 }
 @media(prefers-reduced-motion:reduce){.rec-dot{animation:none}.level i{transition:none}}
+
+/* — Couleurs du logo sur la page de dépôt — */
+/* Bandeau marine d’en-tête avec l’anneau du logo, comme le bandeau final de l’accueil. */
+.page-band{position:relative;overflow:hidden;isolation:isolate;background:var(--blue);color:#fff}
+.page-band::after{content:"";position:absolute;z-index:-1;right:-150px;top:50%;width:480px;aspect-ratio:1;transform:translateY(-50%);background:url(/assets/icone-dialogue-national.png) center/contain no-repeat;opacity:.45;pointer-events:none}
+.page-band .breadcrumb{color:var(--on-navy-muted)}
+.page-band .breadcrumb a{color:#fff}
+.page-band .breadcrumb a:hover{color:var(--gold)}
+.page-band .breadcrumb span{color:var(--on-navy-muted)}
+.page-band .form-intro{padding:8px 0 48px;border:0}
+.page-band h1{color:#fff;max-width:640px}
+.page-band .lead{color:var(--on-navy);max-width:560px}
+.page-band :focus-visible{outline-color:var(--gold)}
+
+/* Blocs du formulaire : filet haut aux couleurs de l’anneau, dans l’ordre du logo. */
+.form-step{box-shadow:inset 0 3px 0 var(--sky)}
+.form-step:nth-of-type(2){box-shadow:inset 0 3px 0 var(--gold)}
+.form-step:nth-of-type(3){box-shadow:inset 0 3px 0 var(--red)}
+.form-step>legend span{color:var(--blue)}
+.consent input,input[type=checkbox],input[type=radio]{accent-color:var(--link)}
+
+/* Aide latérale : l’encadré principal en marine, puces jaunes. */
+.aside-key{position:relative;overflow:hidden;isolation:isolate;border-color:var(--blue);background:var(--blue)}
+.aside-key::after{content:"";position:absolute;z-index:-1;right:-80px;bottom:-80px;width:200px;aspect-ratio:1;background:url(/assets/icone-dialogue-national.png) center/contain no-repeat;opacity:.3}
+.aside-key h2{color:#fff}
+.aside-key li{color:var(--on-navy)}
+.aside-key li::before{top:8px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.form-aside .aside-card:not(.aside-key){background:var(--pale-2);border-color:#cfe3f3}
+
+/* — Téléphone : un grand bouton lance le micro dès le premier appui — */
+.talk,.talk-or{display:none}
+@media (max-width:760px),(pointer:coarse) and (max-width:1000px){
+  .talk:not([hidden]){display:grid;justify-items:center;gap:8px;width:100%;margin:0 0 8px;padding:28px 16px 24px;border:0;border-radius:24px;background:var(--pale-2);color:var(--blue);font:inherit;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .talk-mic{display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--sky);color:#fff;box-shadow:0 0 0 10px rgba(6,137,210,.14),0 10px 24px rgba(6,137,210,.3);transition:transform .15s var(--ease)}
+  .talk-mic svg{width:42px;height:42px;fill:currentColor}
+  .talk:active .talk-mic{transform:scale(.94)}
+  .talk:disabled{opacity:.6;cursor:wait}
+  .talk-label{margin-top:10px;font-size:20px;font-weight:700}
+  .talk-hint{font-size:13px;color:var(--muted);max-width:260px}
+  .talk-or:not([hidden]){display:block;margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--muted);text-align:center}
+  .page-band::after{right:-130px;width:320px}
+  .page-band .form-intro{padding-bottom:32px}
+}
+@media (prefers-reduced-motion:reduce){.talk-mic{transition:none}}
+@media print{.page-band{background:#fff;color:#000}.page-band::after,.talk,.talk-or{display:none!important}.page-band h1,.page-band .lead{color:#000}}
+/* Titre du bloc dans le cadre (et non sur la bordure) pour laisser le filet de couleur continu. */
+.form-step>legend{float:left;width:100%;margin:0 0 14px}
+.form-step>legend+.step-hint{margin-top:-8px}
+.form-step>legend+*{clear:both}
