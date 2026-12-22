@@ -15,7 +15,6 @@ const CAS = {
   'je vis en Belgique, je peux participer ?': 'diaspora',
   'Le M23 est invité ?': 'm23',
   'y aura-t-il un référendum sur la constitution': 'mandats',
-  'que pense la CENCO': 'critiques',
   'ou en est le dialogue': 'avancement',
   'comment participer': 'deposer',
   'combien de temps ça dure': 'duree',
@@ -26,7 +25,7 @@ for (const [question, attendu] of Object.entries(CAS)) {
   test(`« ${question} » → ${attendu}`, () => assert.equal(trouver(question)?.id, attendu));
 }
 test('avoue ne pas savoir plutôt que répondre à côté', () => {
-  for (const question of ['', '   ', 'quel temps fait-il à Butembo ?', 'recette du pondu', 'qui va gagner le match', 'asdfgh']) {
+  for (const question of ['', '   ', 'quel temps fait-il à Butembo ?', 'recette du pondu', 'qui va gagner le match', 'que dit l’opposition ?', 'asdfgh']) {
     assert.equal(trouver(question), null, question);
   }
 });

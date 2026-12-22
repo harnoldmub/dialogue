@@ -17,19 +17,12 @@ export const ACTUALITES = [
   {
     id: 'discours-congres',
     date: '2026-12-14',
-    titre: 'Le Président renouvelle son invitation aux partis restés en retrait',
-    resume: 'Devant le Congrès, le Chef de l’État a demandé que le Dialogue parte des 26 provinces et respecte l’ordre constitutionnel. Il en écarte tout partage du pouvoir et attend un Pacte national assorti d’un calendrier d’exécution et d’un suivi accessible aux citoyens.',
+    titre: 'Le Président appelle à un dialogue qui parte des provinces',
+    resume: 'Devant le Congrès, le Chef de l’État a souhaité un Dialogue ancré dans les 26 provinces, ouvert à toutes les forces vives et respectueux de l’ordre constitutionnel. Il en écarte tout partage du pouvoir et attend un Pacte national assorti d’un calendrier d’exécution et d’un suivi accessible aux citoyens.',
     sources: [
       { nom: 'ACTUALITE.CD, 15 décembre 2026', url: 'https://actualite.cd/2026/12/15/leurs-critiques-et-leurs-propositions-ont-toute-leur-place-dans-ce-dialogue-felix' },
       { nom: 'RTNC', url: 'https://rtnc.cd/dialogue-national-en-rdc-le-president-tshisekedi-renouvelle-linvitation-aux-formations-politiques-encore-en-hesitation/' }
     ]
-  },
-  {
-    id: 'position-ecide',
-    date: '2026-12-07',
-    titre: 'L’ECiDé demande un dialogue inclusif sous facilitation de l’Union africaine',
-    resume: 'À l’issue de son Conseil national, le parti de Martin Fayulu plaide pour des assises en RDC, avec la médiation de la CENCO et de l’ECC. Il met aussi en garde contre toute modification de la Constitution destinée à prolonger des mandats.',
-    sources: [{ nom: 'Radio Okapi, 8 décembre 2026', url: 'https://www.radiookapi.net/2026/12/08/actualite/politique/lecide-appelle-un-dialogue-national-inclusif-et-met-en-garde-contre' }]
   },
   {
     id: 'comite-reorganise',
