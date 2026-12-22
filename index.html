@@ -29,27 +29,7 @@
   <body>
     <a class="skip" href="#contenu">Aller au contenu</a>
 
-    <div class="state-band">
-      <div class="wrap">
-        <p>République démocratique du Congo</p>
-        <p class="devise"><b>Justice</b> · Paix · Travail</p>
-      </div>
-    </div>
-
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href="/" aria-label="Dialogue national, accueil"><img class="brand-logo" src="/assets/logo-dialogue-national.png" width="634" height="240" alt="Dialogue national" />
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu <i aria-hidden="true"></i></button>
-        <nav class="main-nav" id="nav" aria-label="Navigation principale">
-          <a href="/#dialogue">Le Dialogue</a>
-          <a href="/#thematiques">Thématiques</a>
-          <a href="/participer">Participer</a>
-          <a href="/#documents">Documents</a>
-        </nav>
-        <a class="btn btn-primary header-action" href="/participer">Déposer une contribution</a>
-      </div>
-    </header>
+    <!-- gabarit:entete -->
 
     <main id="contenu">
       <section class="hero">
@@ -57,7 +37,7 @@
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="wrap hero-inner">
           <h1>Le Congo<br />vous écoute.</h1>
-          <a class="hero-cue" href="#presentation">Le Dialogue national <span aria-hidden="true">↓</span></a>
+          <a class="hero-cue" href="#presentation">Le Dialogue national</a>
         </div>
         <p class="hero-credit">Photographie : Présidence de la République</p>
       </section>
@@ -68,7 +48,7 @@
           <div class="presentation-body">
             <p class="lead">Déposez votre constat et votre proposition en quinze minutes, depuis une province, une ville ou la diaspora. Par écrit, par note vocale ou par document.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="/participer">Déposer une contribution <span class="arw" aria-hidden="true">→</span></a>
+              <a class="btn btn-primary" href="/participer">Déposer une contribution</a>
               <button class="link" type="button" id="open-apercu">Voir comment ça se passe</button>
             </div>
             <p class="hero-note"><b>Gratuit et sans démarche administrative.</b> Aucun paiement n'est demandé. Chaque dépôt reçoit une référence de suivi, par exemple DIALOGUE-2026-000418.</p>
@@ -76,14 +56,16 @@
         </div>
       </section>
 
-      <section class="section tight" aria-label="Repères du Dialogue national">
+      <section class="section" id="actualites">
         <div class="wrap">
-          <ul class="figures process-markers reveal">
-            <li><strong>Un Dialogue national</strong><span>Un cadre commun pour construire des propositions.</span></li>
-            <li><strong>Diaspora incluse</strong><span>Une participation accessible depuis l’étranger.</span></li>
-            <li><strong>Plusieurs voix, une synthèse</strong><span>Les contributions sont structurées par thématique.</span></li>
-            <li><strong>Un Pacte national</strong><span>Transformer le Dialogue en orientations et engagements.</span></li>
-          </ul>
+          <div class="section-head">
+            <h2>Où en est le Dialogue national</h2>
+            <p>Les derniers faits publiés, avec leurs sources. Dernière vérification le <!-- gabarit:verifie-le -->.</p>
+          </div>
+          <ol class="news">
+            <!-- gabarit:actualites-recentes -->
+          </ol>
+          <p class="news-foot"><a class="btn btn-outline" href="/actualites">Voir toutes les actualités</a><a class="link" href="/actualites#etapes">Suivre les étapes du processus</a></p>
         </div>
       </section>
 
@@ -93,7 +75,7 @@
             <div>
               <h2>Une consultation qui commence par la parole des citoyens.</h2>
             </div>
-            <p>Les travaux du Dialogue national reposent sur un principe simple : les décisions qui engagent le pays gagnent à être éclairées par celles et ceux qui les vivent.</p>
+            <p>Les travaux du Dialogue national partent d’une conviction : les décisions qui engagent le pays gagnent à être éclairées par celles et ceux qui les vivent.</p>
           </div>
           <div class="editorial">
             <div class="editorial-body reveal">
@@ -127,21 +109,21 @@
             <p>Choisissez la thématique la plus proche de votre proposition. Si vous hésitez entre deux sujets, déposez une contribution par sujet.</p>
           </div>
           <ul class="themes reveal">
-            <li><details open><summary><b>01</b><h3>Paix et sécurité</h3></summary><p>Protection des populations, retour des déplacés, réforme des forces de sécurité.</p></details></li>
-            <li><details open><summary><b>02</b><h3>Justice</h3></summary><p>Accès au juge, lutte contre l'impunité, exécution des décisions.</p></details></li>
-            <li><details open><summary><b>03</b><h3>Gouvernance</h3></summary><p>Transparence des finances publiques, qualité du service public, redevabilité.</p></details></li>
-            <li><details open><summary><b>04</b><h3>Économie et emploi</h3></summary><p>Entrepreneuriat, accès au financement, formalisation des activités.</p></details></li>
-            <li><details open><summary><b>05</b><h3>Jeunesse</h3></summary><p>Insertion professionnelle, participation à la vie publique, formation technique.</p></details></li>
-            <li><details open><summary><b>06</b><h3>Éducation</h3></summary><p>Conditions d'enseignement, gratuité effective, contenus et filières.</p></details></li>
-            <li><details open><summary><b>07</b><h3>Santé</h3></summary><p>Couverture des soins, disponibilité des médicaments, santé maternelle.</p></details></li>
-            <li><details open><summary><b>08</b><h3>Femmes</h3></summary><p>Protection contre les violences, accès aux responsabilités, autonomie économique.</p></details></li>
-            <li><details open><summary><b>09</b><h3>Diaspora</h3></summary><p>Transfert de compétences, investissement, relations avec les services consulaires.</p></details></li>
-            <li><details open><summary><b>10</b><h3>Cohésion nationale</h3></summary><p>Vivre ensemble, réconciliation, mémoire des conflits.</p></details></li>
-            <li><details open><summary><b>11</b><h3>Décentralisation</h3></summary><p>Moyens des provinces et des entités territoriales, proximité des services.</p></details></li>
-            <li><details open><summary><b>12</b><h3>Culture</h3></summary><p>Patrimoine, industries créatives, langues nationales.</p></details></li>
-            <li><details open><summary><b>13</b><h3>Numérique et innovation</h3></summary><p>Connectivité, administration en ligne, protection des données.</p></details></li>
-            <li><details open><summary><b>14</b><h3>Environnement</h3></summary><p>Forêts et tourbières, eau, agriculture et gestion des ressources.</p></details></li>
-            <li><details open><summary><b>15</b><h3>Autre sujet</h3></summary><p>Une proposition qui n'entre dans aucune des catégories précédentes.</p></details></li>
+            <li><details open><summary><h3>Paix et sécurité</h3></summary><p>Protection des populations, retour des déplacés, réforme des forces de sécurité.<br /><a href="/participer?theme=Paix%20et%20s%C3%A9curit%C3%A9">Déposer<span class="sr-only"> une contribution : Paix et sécurité</span></a></p></details></li>
+            <li><details open><summary><h3>Justice</h3></summary><p>Accès au juge, lutte contre l'impunité, exécution des décisions.<br /><a href="/participer?theme=Justice">Déposer<span class="sr-only"> une contribution : Justice</span></a></p></details></li>
+            <li><details open><summary><h3>Gouvernance</h3></summary><p>Transparence des finances publiques, qualité du service public, redevabilité.<br /><a href="/participer?theme=Gouvernance">Déposer<span class="sr-only"> une contribution : Gouvernance</span></a></p></details></li>
+            <li><details open><summary><h3>Économie et emploi</h3></summary><p>Entrepreneuriat, accès au financement, formalisation des activités.<br /><a href="/participer?theme=%C3%89conomie%20et%20emploi">Déposer<span class="sr-only"> une contribution : Économie et emploi</span></a></p></details></li>
+            <li><details open><summary><h3>Jeunesse</h3></summary><p>Insertion professionnelle, participation à la vie publique, formation technique.<br /><a href="/participer?theme=Jeunesse">Déposer<span class="sr-only"> une contribution : Jeunesse</span></a></p></details></li>
+            <li><details open><summary><h3>Éducation</h3></summary><p>Conditions d'enseignement, gratuité effective, contenus et filières.<br /><a href="/participer?theme=%C3%89ducation">Déposer<span class="sr-only"> une contribution : Éducation</span></a></p></details></li>
+            <li><details open><summary><h3>Santé</h3></summary><p>Couverture des soins, disponibilité des médicaments, santé maternelle.<br /><a href="/participer?theme=Sant%C3%A9">Déposer<span class="sr-only"> une contribution : Santé</span></a></p></details></li>
+            <li><details open><summary><h3>Femmes</h3></summary><p>Protection contre les violences, accès aux responsabilités, autonomie économique.<br /><a href="/participer?theme=Femmes">Déposer<span class="sr-only"> une contribution : Femmes</span></a></p></details></li>
+            <li><details open><summary><h3>Diaspora</h3></summary><p>Transfert de compétences, investissement, relations avec les services consulaires.<br /><a href="/participer?theme=Diaspora">Déposer<span class="sr-only"> une contribution : Diaspora</span></a></p></details></li>
+            <li><details open><summary><h3>Cohésion nationale</h3></summary><p>Vivre ensemble, réconciliation, mémoire des conflits.<br /><a href="/participer?theme=Coh%C3%A9sion%20nationale">Déposer<span class="sr-only"> une contribution : Cohésion nationale</span></a></p></details></li>
+            <li><details open><summary><h3>Décentralisation</h3></summary><p>Moyens des provinces et des entités territoriales, proximité des services.<br /><a href="/participer?theme=D%C3%A9centralisation">Déposer<span class="sr-only"> une contribution : Décentralisation</span></a></p></details></li>
+            <li><details open><summary><h3>Culture</h3></summary><p>Patrimoine, industries créatives, langues nationales.<br /><a href="/participer?theme=Culture">Déposer<span class="sr-only"> une contribution : Culture</span></a></p></details></li>
+            <li><details open><summary><h3>Numérique et innovation</h3></summary><p>Connectivité, administration en ligne, protection des données.<br /><a href="/participer?theme=Num%C3%A9rique%20et%20innovation">Déposer<span class="sr-only"> une contribution : Numérique et innovation</span></a></p></details></li>
+            <li><details open><summary><h3>Environnement</h3></summary><p>Forêts et tourbières, eau, agriculture et gestion des ressources.<br /><a href="/participer?theme=Environnement">Déposer<span class="sr-only"> une contribution : Environnement</span></a></p></details></li>
+            <li><details open><summary><h3>Autre sujet</h3></summary><p>Une proposition qui n'entre dans aucune des catégories précédentes.<br /><a href="/participer?theme=Autre">Déposer<span class="sr-only"> une contribution : Autre sujet</span></a></p></details></li>
           </ul>
           <p class="themes-foot"><a class="link" href="/participer">Choisir une thématique et déposer</a> <span>Une contribution par thématique, sans limite de nombre.</span></p>
         </div>
@@ -158,30 +140,30 @@
           <ul class="docs reveal">
             <li>
               <a href="/assets/allocution-ouverture-dialogue-national.pdf" target="_blank" rel="noopener">
-                <span class="meta">01.08.2026</span>
+                <span class="meta">27 août 2026</span>
                 <h3>Allocution du Chef de l'État annonçant l'ouverture du Dialogue national</h3>
-                <span class="kind">PDF · 4,1 Mo ↗</span>
+                <span class="kind">PDF, 4,1 Mo</span>
               </a>
             </li>
             <li>
               <a href="#thematiques">
                 <span class="meta">Référentiel</span>
                 <h3>Les quinze thématiques ouvertes à la contribution</h3>
-                <span class="kind">Sur cette page →</span>
+                <span class="kind">Sur cette page</span>
               </a>
             </li>
             <li>
               <a href="/participer" data-open-apercu>
                 <span class="meta">Procédure</span>
                 <h3>Parcours d'une contribution, de la réception au pacte national</h3>
-                <span class="kind">Voir le détail →</span>
+                <span class="kind">Voir le détail</span>
               </a>
             </li>
             <li>
               <a href="/mentions">
                 <span class="meta">Cadre légal</span>
                 <h3>Mentions légales, traitement des données et accessibilité</h3>
-                <span class="kind">Page dédiée →</span>
+                <span class="kind">Page dédiée</span>
               </a>
             </li>
           </ul>
@@ -194,16 +176,10 @@
             <p>Quinze minutes suffisent. Vous pouvez écrire, parler ou joindre un document déjà rédigé.</p>
           </div>
           <div class="closing-actions">
-            <a class="btn btn-ghost-light" href="/participer">Déposer une contribution <span class="arw" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost-light" href="/participer">Déposer une contribution</a>
           </div>
         </div>
       </section>
-      <section class="chatbot" id="dialogue-assistant" aria-label="Assistant du Dialogue national" hidden>
-        <div class="chatbot-head"><div><b>Assistant du Dialogue</b><span>Réponse immédiate</span></div><button class="chatbot-close" type="button" aria-label="Fermer l’assistant">×</button></div>
-        <div class="chatbot-messages" aria-live="polite"><p class="chatbot-step" id="chatbot-step"></p><h2 id="chatbot-question"></h2><p class="chatbot-subquestion" id="chatbot-subquestion"></p><div class="chatbot-options" id="chatbot-options"></div></div>
-        <div class="chatbot-foot"><button class="chatbot-back" type="button" hidden>Retour</button><a class="chatbot-deposit" href="/participer" hidden>Déposer ma contribution <span aria-hidden="true">→</span></a></div>
-      </section>
-      <button class="chatbot-launch" type="button" aria-expanded="false" aria-controls="dialogue-assistant" hidden><span aria-hidden="true">◌</span> Besoin d’aide ?</button>
       <dialog id="apercu" class="notice-modal" aria-labelledby="apercu-title">
         <div class="notice-head">
           <h2 id="apercu-title">Comment se passe un dépôt</h2>
@@ -212,24 +188,24 @@
         <div class="notice-body">
           <p>Aucun compte à créer, aucune pièce officielle à fournir. Le formulaire tient sur une page et prend une quinzaine de minutes.</p>
           <ol class="modal-steps">
-            <li><b>Étape 01</b><div><h3>Identifiez-vous</h3><p>Nom, adresse électronique et lieu de résidence, en RDC ou à l'étranger.</p></div></li>
-            <li><b>Étape 02</b><div><h3>Choisissez la thématique</h3><p>Quinze sujets sont ouverts. Ajoutez un titre si vous le souhaitez.</p></div></li>
-            <li><b>Étape 03</b><div><h3>Exprimez votre proposition</h3><p>Écrivez, enregistrez une note vocale de quatre minutes au maximum ou joignez un document. Un seul format suffit.</p></div></li>
-            <li><b>Étape 04</b><div><h3>Conservez votre référence</h3><p>Elle s'affiche dès l'envoi et identifie votre dépôt pendant tout le traitement.</p></div></li>
+            <li><b>Étape 1</b><div><h3>Identifiez-vous</h3><p>Nom, adresse électronique et lieu de résidence, en RDC ou à l'étranger.</p></div></li>
+            <li><b>Étape 2</b><div><h3>Choisissez la thématique</h3><p>Quinze sujets sont ouverts. Ajoutez un titre si vous le souhaitez.</p></div></li>
+            <li><b>Étape 3</b><div><h3>Exprimez votre proposition</h3><p>Écrivez, enregistrez une note vocale de quatre minutes au maximum ou joignez un document. Un seul format suffit.</p></div></li>
+            <li><b>Étape 4</b><div><h3>Conservez votre référence</h3><p>Elle s'affiche dès l'envoi et identifie votre dépôt pendant tout le traitement.</p></div></li>
           </ol>
           <div class="modal-section">
             <h3>Ce qui se passe après l'envoi</h3>
             <ol class="modal-steps">
-              <li><b>Étape 01</b><div><h3>Réception</h3><p>Le dépôt est horodaté et reçoit une référence unique.</p></div></li>
-              <li><b>Étape 02</b><div><h3>Recevabilité</h3><p>Vérification du contenu et retrait des envois hors sujet ou injurieux.</p></div></li>
-              <li><b>Étape 03</b><div><h3>Analyse thématique</h3><p>Classement par thématique et par province, transcription des notes vocales.</p></div></li>
-              <li><b>Étape 04</b><div><h3>Synthèse provinciale</h3><p>Regroupement des propositions convergentes en une note par province.</p></div></li>
-              <li><b>Étape 05</b><div><h3>Travaux du Dialogue</h3><p>Les synthèses sont versées aux commissions thématiques.</p></div></li>
-              <li><b>Étape 06</b><div><h3>Pacte national</h3><p>Les engagements retenus sont publiés et rendus opposables au suivi.</p></div></li>
+              <li><b>Étape 1</b><div><h3>Réception</h3><p>Le dépôt est horodaté et reçoit une référence unique.</p></div></li>
+              <li><b>Étape 2</b><div><h3>Recevabilité</h3><p>Vérification du contenu et retrait des envois hors sujet ou injurieux.</p></div></li>
+              <li><b>Étape 3</b><div><h3>Analyse thématique</h3><p>Classement par thématique et par province, transcription des notes vocales.</p></div></li>
+              <li><b>Étape 4</b><div><h3>Synthèse provinciale</h3><p>Regroupement des propositions convergentes en une note par province.</p></div></li>
+              <li><b>Étape 5</b><div><h3>Travaux du Dialogue</h3><p>Les synthèses sont versées aux commissions thématiques.</p></div></li>
+              <li><b>Étape 6</b><div><h3>Pacte national</h3><p>Les engagements retenus sont publiés et rendus opposables au suivi.</p></div></li>
             </ol>
           </div>
           <div class="modal-foot">
-            <a class="btn btn-primary" href="/participer">Déposer une contribution <span class="arw" aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="/participer">Déposer une contribution</a>
             <button type="button" class="btn btn-outline" data-close-apercu>Fermer</button>
           </div>
         </div>
@@ -253,6 +229,7 @@
         <div>
           <h3>Informations</h3>
           <ul>
+            <li><a href="/actualites">Actualités</a></li>
             <li><a href="#documents">Documents officiels</a></li>
             <li><a href="/participer" data-open-apercu>Traitement des contributions</a></li>
             <li><a href="/mentions">Mentions légales</a></li>
@@ -261,8 +238,8 @@
         </div>
       </div>
       <div class="wrap footer-bottom">
-        <span>© 2026 Congo Dialogue · République démocratique du Congo</span>
-        <span><a href="/mentions#accessibilite">Accessibilité</a> · Le dépôt de contribution est gratuit</span>
+        <span>© 2026 Congo Dialogue, République démocratique du Congo</span>
+        <span><a href="/mentions#accessibilite">Accessibilité</a>. Le dépôt de contribution est gratuit</span>
       </div>
       <div class="flag-stripe" aria-hidden="true"><i></i><b></b><em></em></div>
     </footer>

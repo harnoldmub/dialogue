@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
+import { gabarits } from './src/gabarits.js';
 
 export default defineConfig({
+  plugins: [gabarits()],
   server: {
     proxy: {
       '/api': {
@@ -19,6 +21,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         participer: resolve(import.meta.dirname, 'participer.html'),
+        actualites: resolve(import.meta.dirname, 'actualites.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
         mentions: resolve(import.meta.dirname, 'mentions.html'),
         notFound: resolve(import.meta.dirname, '404.html')

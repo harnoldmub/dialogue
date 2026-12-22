@@ -14,6 +14,10 @@ const filesInput = document.querySelector('#files');
 const fileList = document.querySelector('#file-list');
 const dropzone = document.querySelector('.dropzone');
 
+/* Une thématique choisie sur l'accueil arrive déjà sélectionnée. Une valeur inconnue est ignorée. */
+const themeDemande = new URLSearchParams(location.search).get('theme');
+if (themeDemande && [...form.elements.theme.options].some(option => option.value === themeDemande)) form.elements.theme.value = themeDemande;
+
 /* Pays : liste ISO embarquée ; aucun appel réseau ne doit bloquer le formulaire. */
 function setupCountrySearch(){
   const input=form.elements.country;if(!input)return;
@@ -670,7 +674,7 @@ form.addEventListener('submit', async event => {
   } finally {
     sending = false;
     syncAudioControls();
-    submitButton.innerHTML = 'Envoyer ma contribution <span class="arw" aria-hidden="true">→</span>';
+    submitButton.innerHTML = 'Envoyer ma contribution';
   }
 });
 

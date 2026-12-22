@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 const PAGES = [
   { chemin: '/', titre: /Congo Dialogue/ },
+  { chemin: '/actualites', titre: /Actualités/ },
   { chemin: '/participer', titre: /contribution/i },
   { chemin: '/mentions', titre: /Mentions légales/i },
   { chemin: '/page-inexistante', titre: /introuvable/i }

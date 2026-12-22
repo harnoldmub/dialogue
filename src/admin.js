@@ -69,7 +69,7 @@ function toast(message, tone = 'ok'){
 
 /* — Connexion — */
 function login(){
-  app.innerHTML = `<section class="login"><div class="login-layout"><aside class="login-intro"><p class="eyebrow">République démocratique du Congo</p><h2 class="login-logo"><img src="/assets/logo-dialogue-national-blanc.png" width="634" height="240" alt="Dialogue national" /></h2><p>Un espace de travail confidentiel pour organiser, analyser et faire vivre les contributions citoyennes.</p><div class="login-intro-rule"></div><p class="login-intro-note">Accès réservé aux équipes habilitées.</p></aside><form class="login-card" novalidate data-test="login-form"><p class="eyebrow">Espace sécurisé</p><h1>Administration</h1><p class="login-lead">Connectez-vous pour accéder au pilotage du Dialogue national.</p><label class="field">Adresse électronique<input name="email" type="email" required autocomplete="username" placeholder="nom@organisation.cd" /></label><label class="field">Mot de passe<span class="password-field"><input name="password" type="password" required autocomplete="current-password" /><button class="toggle-password" type="button" aria-pressed="false">Afficher</button></span></label><button class="btn login-submit" type="submit">Se connecter <span aria-hidden="true">→</span></button><p class="login-help">Vous ne parvenez pas à vous connecter ? Contactez l’administrateur de la plateforme.</p><p class="error" role="alert" aria-live="assertive" hidden></p></form></div></section>`;
+  app.innerHTML = `<section class="login"><div class="login-layout"><aside class="login-intro"><p class="eyebrow">République démocratique du Congo</p><h2 class="login-logo"><img src="/assets/logo-dialogue-national-blanc.png" width="634" height="240" alt="Dialogue national" /></h2><p>Un espace de travail confidentiel pour organiser, analyser et faire vivre les contributions citoyennes.</p><div class="login-intro-rule"></div><p class="login-intro-note">Accès réservé aux équipes habilitées.</p></aside><form class="login-card" novalidate data-test="login-form"><p class="eyebrow">Espace sécurisé</p><h1>Administration</h1><p class="login-lead">Connectez-vous pour accéder au pilotage du Dialogue national.</p><label class="field">Adresse électronique<input name="email" type="email" required autocomplete="username" placeholder="nom@organisation.cd" /></label><label class="field">Mot de passe<span class="password-field"><input name="password" type="password" required autocomplete="current-password" /><button class="toggle-password" type="button" aria-pressed="false">Afficher</button></span></label><button class="btn login-submit" type="submit">Se connecter</button><p class="login-help">Vous ne parvenez pas à vous connecter ? Contactez l’administrateur de la plateforme.</p><p class="error" role="alert" aria-live="assertive" hidden></p></form></div></section>`;
   const form = app.querySelector('form');
   const password = form.querySelector('[name="password"]');
   const toggle = form.querySelector('.toggle-password');
@@ -101,7 +101,7 @@ function login(){
       error.hidden = false;
       error.textContent = err.message;
       button.disabled = false;
-      button.innerHTML = 'Se connecter <span aria-hidden="true">→</span>';
+      button.innerHTML = 'Se connecter';
       password.focus();
     }
   };
@@ -268,8 +268,8 @@ async function contributions(){
         <div class="pagination">
           <span class="muted">${fmtNumber(data.total)} résultat(s) · page ${data.page} sur ${pages}</span>
           <span class="pager">
-            <button class="btn subtle" id="prev" ${data.page <= 1 ? 'disabled' : ''}>← Précédente</button>
-            <button class="btn subtle" id="next" ${data.page >= pages ? 'disabled' : ''}>Suivante →</button>
+            <button class="btn subtle" id="prev" ${data.page <= 1 ? 'disabled' : ''}>Précédente</button>
+            <button class="btn subtle" id="next" ${data.page >= pages ? 'disabled' : ''}>Suivante</button>
           </span>
         </div>
       </div>`;
@@ -640,8 +640,8 @@ async function audit(){
         <div class="pagination">
           <span class="muted">${fmtNumber(data.total)} entrée(s) · page ${data.page} sur ${pages}</span>
           <span class="pager">
-            <button class="btn subtle" id="prev" ${data.page <= 1 ? 'disabled' : ''}>← Précédente</button>
-            <button class="btn subtle" id="next" ${data.page >= pages ? 'disabled' : ''}>Suivante →</button>
+            <button class="btn subtle" id="prev" ${data.page <= 1 ? 'disabled' : ''}>Précédente</button>
+            <button class="btn subtle" id="next" ${data.page >= pages ? 'disabled' : ''}>Suivante</button>
           </span>
         </div>
       </div>`;

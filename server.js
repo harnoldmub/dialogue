@@ -114,6 +114,7 @@ app.use(express.static(dist, {
   setHeaders: (res, filePath) => res.setHeader('Cache-Control', filePath.endsWith('.html') ? 'no-cache' : 'public, max-age=3600')
 }));
 app.get('/participer', (_req, res) => res.sendFile(path.join(dist, 'participer.html')));
+app.get('/actualites', (_req, res) => res.sendFile(path.join(dist, 'actualites.html')));
 app.get('/mentions', (_req, res) => res.sendFile(path.join(dist, 'mentions.html')));
 app.get('/admin', (_req, res) => res.sendFile(path.join(dist, 'admin.html')));
 app.get('/{*splat}', (_req, res) => res.status(404).sendFile(path.join(dist, '404.html')));

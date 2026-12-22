@@ -18,6 +18,22 @@ document.addEventListener('keydown', event => {
   menu?.focus();
 });
 
+/* Sous-menus : ouverts au clic (souris, clavier, écran tactile), un seul à la fois. */
+const groupes = [...document.querySelectorAll('.nav-group > button')];
+const fermerGroupes = (sauf = null) => groupes.forEach(bouton => bouton !== sauf && bouton.setAttribute('aria-expanded', 'false'));
+groupes.forEach(bouton => bouton.addEventListener('click', () => {
+  fermerGroupes(bouton);
+  bouton.setAttribute('aria-expanded', String(bouton.getAttribute('aria-expanded') !== 'true'));
+}));
+document.addEventListener('click', event => { if (!event.target.closest('.nav-group') || event.target.closest('.nav-group a')) fermerGroupes(); });
+document.addEventListener('focusin', event => { if (!event.target.closest('.nav-group')) fermerGroupes(); });
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const ouvert = groupes.find(bouton => bouton.getAttribute('aria-expanded') === 'true');
+  fermerGroupes();
+  if (!nav?.classList.contains('open')) ouvert?.focus();
+});
+
 /* Page courante : « Participer » est marqué sur /participer. */
 const path = location.pathname.replace(/\/$/, '') || '/';
 nav?.querySelectorAll('a').forEach(link => {

@@ -17,6 +17,7 @@ test.describe('Dépôt citoyen', () => {
     await page.locator('input[name="city"]').fill('Bukavu');
     await page.locator('select[name="province"]').selectOption('Sud-Kivu');
     await page.locator('select[name="theme"]').selectOption('Santé');
+    await page.getByText('Donner un titre à votre proposition').click();
     await page.locator('input[name="title"]').fill(`${E2E_PREFIX} centres de santé de Walungu`);
     await page.locator('input[name="consent"]').check();
     await page.getByRole('button', { name: 'Envoyer ma contribution' }).click();
