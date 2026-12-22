@@ -43,7 +43,7 @@ test.describe('Dépôt citoyen', () => {
     await page.getByRole('button', { name: 'Voir comment ça se passe' }).click();
     const modal = page.locator('#apercu');
     await expect(modal).toBeVisible();
-    await expect(modal).toContainText('Pacte national');
+    await expect(modal).toContainText('aucun lien formel');
     await modal.getByRole('button', { name: 'Fermer', exact: true }).click();
     await expect(modal).toBeHidden();
   });

@@ -90,7 +90,7 @@ export const REPONSES = [
     sources: [{ nom: 'Liste des thématiques', url: '/#thematiques' }] },
   { id: 'statut', question: 'Déposer ici remplace-t-il les consultations provinciales ?',
     cles: [['officiel', 5], ['remplace', 4], ['mandat du site', 4], ['qui etes vous', 5], ['ce site', 3], ['plateforme', 3], ['fiable', 4], ['arnaque', 5]],
-    reponse: 'Non. Cette plateforme recueille des contributions écrites et vocales. Les textes et articles cités sur ce site ne mentionnent pas de plateforme en ligne : un dépôt ici ne remplace pas une participation aux consultations.',
+    reponse: 'Non. Cette plateforme recueille des contributions écrites et vocales. À ce jour, aucun lien formel n’est établi avec le Comité d’organisation du Dialogue national. Un dépôt ici ne remplace pas une participation aux consultations.',
     sources: [{ nom: 'Mentions légales', url: '/mentions' }] }
 ];
 
